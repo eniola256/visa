@@ -1,6 +1,6 @@
 export default function Home() {
   return (
-    <main className="mx-auto max-w-3xl p-8">
+    <main id="main" className="mx-auto w-full max-w-3xl flex-1 p-8">
       <p className="text-sm font-semibold uppercase tracking-widest text-gold-text">
         Token check
       </p>
