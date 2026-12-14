@@ -67,7 +67,7 @@ Accessibility warning: gold #C8962E on cream is roughly 2.5:1 contrast (my estim
 - Mrs Ife's full name and title for the site.
 - Domain name.
 - How often the client will update opportunities.
-- Email delivery provider (e.g. Resend or SMTP) and the sending address.
+- Resend account (whose email?) and the sending address once there is a domain.
 - Real testimonials, and permission to use them.
 - Final list of opportunities. The mockup shows 7 (see section 12); the old site had 6 different ones. Confirm which are real, current offers.
 - "Childbirth Abroad (Birth Tourism)": owner to confirm this is an offering they want to publish and that the wording is acceptable, since rules on travelling to give birth vary by country and can change.
@@ -75,14 +75,16 @@ Accessibility warning: gold #C8962E on cream is roughly 2.5:1 contrast (my estim
 ## 9. Status
 - [x] Planning, homepage structure, content extraction
 - [x] Project created with create-next-app (`visa`), pushing to GitHub
-- [ ] Verify Tailwind works (add a Tailwind class to `app/page.tsx`, confirm it styles in `npm run dev`)
-- [ ] Design tokens + two fonts in `app/layout.tsx` and `app/globals.css`
-- [ ] Header, footer, layout
+- [x] Tailwind, design tokens, two fonts
+- [x] Header, footer, layout
 - [x] Homepage: Hero, Trust strip, Services overview (see section 11)
 - [ ] Homepage: How We Work, Why ILYFE, FAQ plus final CTA
 - [x] /opportunities page, built from the approved mockup (see section 12)
-- [ ] Pages: /services, /about, /contact (nav, cards and CTAs already link to these)
-- [ ] Enquiry form with email delivery
+- [ ] Pages: /services, /about (nav, cards and CTAs already link to these)
+- [ ] `/contact` booking and enquiry page (see section 13)
+  - [x] Step 1: page layout and booking form. Nothing is sent yet; the submit button is disabled. **Do not deploy as a working form.**
+  - [ ] Step 2: tabs and `?opportunity=` preselection, stop past dates and weekends
+  - [ ] Step 3: email delivery
 - [ ] Privacy and Terms pages
 - [ ] Deploy to Vercel, accessibility and performance checks
 
@@ -143,3 +145,18 @@ Added in branch `feat/opportunities-page` (branched from `feat/services-section`
   - All photos are temporary, low-resolution mockup crops (section 7). Expect soft images on large screens until replaced.
   - Content: the mockup's seven opportunities differ from the old site's six (`docs/content-facts.md`). Wording is the mockup's. The owner must confirm the list, the "Childbirth Abroad (Birth Tourism)" item (see section 8), and claims such as "lawful employment" and "visa sponsorship" before launch.
   - Nothing here claims outcomes. Keep it that way when editing.
+
+## 13. Booking & Enquiry page (`/contact`)
+Added in branch `feat/booking-page` (branched from `feat/opportunities-page`). Header and footer are unchanged; do not change them unless the owner asks.
+
+- **Why `/contact`:** the nav and "Book a consultation" buttons already point there.
+- **Design:** layout follows the written booking brief (intro column, form with two tabs, "What Happens Next?"), styled like the booking mockup. Fonts stay Playfair + Inter.
+- **Tab A, Book a Consultation:** name, email, phone, service, preferred date, preferred time, mode (online or in person), optional message.
+- **Tab B, Send an Enquiry (step 2):** name, email, phone, opportunity/service, message. No date or time.
+- **Dropdown:** `opportunities` from `lib/opportunities.ts`, `serviceNames` from `lib/site.ts`, and "Other".
+- **Preselection (step 2):** `/contact?opportunity=<slug>` selects that option and opens the enquiry tab. The visitor can still change it. With `cacheComponents` on, read `searchParams` inside `<Suspense>`.
+- **Date and time:** a preference in Lagos time, not a confirmed slot.
+- **Email (step 3):** Server Action with server-side validation and a spam honeypot. Proposed provider Resend, called with plain `fetch`. Without a verified domain it only delivers to the Resend account's own address. Show success only after the provider accepts the message, and prevent double submission.
+- **Not in this version:** database, accounts, payments, dashboard, automated eligibility decisions.
+- **Files:** `app/contact/page.tsx`, `components/EnquiryForm.tsx`.
+- **To verify:** intro, benefit and privacy wording with the owner. A Privacy page is needed before collecting real enquiries.
