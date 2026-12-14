@@ -13,7 +13,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 bg-cream/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
+      <div className="mx-auto flex max-w-[1360px] items-center justify-between px-4 py-4 sm:px-8">
         <Link
           href="/"
           onClick={close}
@@ -26,10 +26,10 @@ export default function Header() {
           <span className="hidden text-[11px] font-medium uppercase tracking-[0.2em] text-ink sm:block">
             Global Consults Ltd
           </span>
-          <span aria-hidden className="hidden h-px w-14 bg-gold xl:block" />
+          <span aria-hidden className="hidden h-px w-14 bg-gold 2xl:block" />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-7 xl:flex">
           {navLinks.map((l) => (
             <Link
               key={l.href}
@@ -46,7 +46,7 @@ export default function Header() {
 
         <button
           type="button"
-          className="rounded-lg border border-line px-3 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-navy lg:hidden"
+          className="rounded-lg border border-line px-3 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-navy xl:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((v) => !v)}
@@ -59,7 +59,7 @@ export default function Header() {
         <nav
           id="mobile-nav"
           aria-label="Main"
-          className="border-t border-line bg-cream px-4 pb-4 lg:hidden"
+          className="border-t border-line bg-cream px-4 pb-4 xl:hidden"
         >
           <ul className="flex flex-col">
             {navLinks.map((l) => (

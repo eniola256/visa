@@ -11,7 +11,7 @@ const trustPoints = [
 export default function TrustStrip() {
   return (
     <div className="border-y border-line bg-white">
-      <ul className="mx-auto grid max-w-6xl gap-6 px-4 py-6 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
+      <ul className="mx-auto grid max-w-[1360px] gap-6 px-4 py-6 sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
         {trustPoints.map((p) => (
           <li key={p.title} className="border-l-2 border-gold pl-4">
             <p className="text-sm font-semibold text-navy">{p.title}</p>

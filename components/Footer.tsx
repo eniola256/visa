@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { footerLinks, serviceNames, site } from "@/lib/site";
+import { navLinks, serviceNames, site } from "@/lib/site";
 
 export default function Footer() {
   return (
     <footer className="bg-navy text-white">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-4">
+      <div className="mx-auto grid max-w-[1360px] gap-10 px-4 py-12 sm:px-8 md:grid-cols-4">
         <div className="md:col-span-1">
           <p className="font-display text-xl">{site.shortName}</p>
           <p className="mt-1 text-sm text-gold-light">RC: {site.rc}</p>
@@ -27,7 +27,7 @@ export default function Footer() {
             Explore
           </h2>
           <ul className="mt-3 space-y-2 text-sm">
-            {footerLinks.map((l) => (
+            {navLinks.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="text-white/80 hover:text-white">
                   {l.label}
@@ -70,7 +70,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/15">
-        <div className="mx-auto max-w-6xl px-4 py-6 text-xs text-white/70 sm:px-6">
+        <div className="mx-auto max-w-[1360px] px-4 py-6 text-xs text-white/70 sm:px-8">
           <p>
             We provide advisory and administrative support. Visa decisions are
             made solely by the relevant authorities, and we cannot guarantee

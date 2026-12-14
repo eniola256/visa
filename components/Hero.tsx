@@ -4,16 +4,16 @@ import HeroCollage from "@/components/HeroCollage";
 export default function Hero() {
   return (
     <section aria-labelledby="hero-title" className="bg-cream">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 pt-8 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:pb-20 lg:pt-12">
-        <div>
-          <p className="flex items-center gap-4 text-xs font-medium uppercase tracking-[0.22em] text-ink">
+      <div className="mx-auto grid max-w-[1360px] items-center gap-12 px-4 pb-16 pt-8 sm:px-8 lg:grid-cols-[1fr_1.05fr] lg:pb-20 lg:pt-12">
+        <div className="text-center lg:text-left">
+          <p className="flex items-center justify-center gap-4 text-[11px] font-medium uppercase tracking-[0.2em] text-ink sm:text-xs sm:tracking-[0.22em] lg:justify-start">
             International opportunities consultancy
             <span aria-hidden className="hidden h-px w-14 bg-gold sm:block" />
           </p>
 
           <h1
             id="hero-title"
-            className="mt-10 font-display text-5xl font-normal leading-[1.08] text-ink sm:text-6xl lg:text-7xl"
+            className="mt-8 font-display text-4xl font-normal leading-[1.1] text-ink sm:text-5xl lg:mt-10 lg:text-6xl"
           >
             <span className="block">Make Your</span>
             <span className="block">Next Move Abroad</span>
@@ -26,12 +26,12 @@ export default function Hero() {
             </span>
           </h1>
 
-          <p className="mt-8 max-w-md text-lg leading-relaxed text-ink">
+          <p className="mx-auto mt-6 max-w-md text-base leading-relaxed text-ink sm:text-lg lg:mx-0 lg:mt-8">
             Guidance for visas, international work, study opportunities and
             travel.
           </p>
 
-          <div className="mt-10 flex flex-wrap gap-4">
+          <div className="mt-8 flex flex-wrap justify-center gap-3 sm:gap-4 lg:mt-10 lg:justify-start">
             <Link
               href="/contact"
               className="rounded-lg bg-navy px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-navy/90"
