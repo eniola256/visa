@@ -3,7 +3,8 @@
 // Card images are TEMPORARY crops from the approved mockup. Replace with original photos.
 
 export type Service = {
-  slug: string; // used as the anchor on /services (e.g. /services#study-abroad)
+  slug: string;
+  href: string; // where "Learn more" goes: a section id on /services (see lib/service-details.ts)
   title: string;
   description: string;
   image: string;
@@ -13,6 +14,7 @@ export type Service = {
 export const services: readonly Service[] = [
   {
     slug: "immigration-visa",
+    href: "/services#visa-application-support",
     title: "Immigration & Visa Support",
     description:
       "Guidance on visa requirements, eligibility and document preparation for your intended destination.",
@@ -21,6 +23,7 @@ export const services: readonly Service[] = [
   },
   {
     slug: "international-employment",
+    href: "/services#employment-work-permit-pathways",
     title: "International Employment",
     description:
       "Support with overseas job opportunities, CV preparation, interview guidance and employer processes.",
@@ -29,6 +32,7 @@ export const services: readonly Service[] = [
   },
   {
     slug: "study-abroad",
+    href: "/services#international-education-admissions",
     title: "Study Abroad",
     description:
       "Guidance on school selection, admissions, scholarships and student visa requirements.",
@@ -37,6 +41,7 @@ export const services: readonly Service[] = [
   },
   {
     slug: "travel-documentation",
+    href: "/services#passport-related-assistance",
     title: "Travel Documentation",
     description:
       "Assistance with passports, travel forms, bookings and other essential travel documents.",
@@ -45,6 +50,7 @@ export const services: readonly Service[] = [
   },
   {
     slug: "profile-assessment",
+    href: "/services",
     title: "Profile Assessment & Consultation",
     description:
       "A personalised review of your goals, qualifications and options, with a clear plan for your next steps.",

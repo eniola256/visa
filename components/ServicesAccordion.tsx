@@ -121,7 +121,7 @@ export default function ServicesAccordion() {
                           ))}
                         </ul>
                         <Link
-                          href={`/services#${s.slug}`}
+                          href={s.href}
                           className="ml-auto inline-flex items-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-navy/90"
                         >
                           Learn more <span className="sr-only">about {s.title}</span>
