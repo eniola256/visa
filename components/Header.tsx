@@ -13,7 +13,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 bg-cream/95 backdrop-blur">
-      <div className="mx-auto flex max-w-[1360px] items-center justify-between px-4 py-4 sm:px-8">
+      <div className="mx-auto flex max-w-[1600px] items-center justify-between px-4 py-4 sm:px-8 xl:px-12">
         <Link
           href="/"
           onClick={close}

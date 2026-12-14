@@ -38,7 +38,7 @@ const arcs = [
 
 export default function HeroCollage() {
   return (
-    <div className="relative mx-auto aspect-[820/830] w-full max-w-[560px] lg:max-w-none">
+    <div className="relative mx-auto aspect-[820/830] w-full max-w-[560px] lg:ml-auto lg:max-w-[500px] xl:max-w-[520px]">
       {arcs.map((a, i) => (
         <div
           key={i}

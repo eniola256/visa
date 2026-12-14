@@ -4,7 +4,7 @@ import HeroCollage from "@/components/HeroCollage";
 export default function Hero() {
   return (
     <section aria-labelledby="hero-title" className="bg-cream">
-      <div className="mx-auto grid max-w-[1360px] items-center gap-12 px-4 pb-16 pt-8 sm:px-8 lg:grid-cols-[1fr_1.05fr] lg:pb-20 lg:pt-12">
+      <div className="mx-auto grid max-w-[1360px] items-start gap-12 px-4 pb-16 pt-8 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:pb-16 lg:pt-6">
         <div className="text-center lg:text-left">
           <p className="flex items-center justify-center gap-4 text-[11px] font-medium uppercase tracking-[0.2em] text-ink sm:text-xs sm:tracking-[0.22em] lg:justify-start">
             International opportunities consultancy
@@ -13,7 +13,7 @@ export default function Hero() {
 
           <h1
             id="hero-title"
-            className="mt-8 font-display text-4xl font-normal leading-[1.1] text-ink sm:text-5xl lg:mt-10 lg:text-6xl"
+            className="mt-8 font-display text-4xl font-normal leading-[1.1] text-ink sm:text-5xl lg:mt-8 lg:text-6xl"
           >
             <span className="block">Make Your</span>
             <span className="block">Next Move Abroad</span>
