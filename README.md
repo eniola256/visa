@@ -30,7 +30,7 @@ Intermediate developer (HTML, CSS, JS, React, Vite, Node, Express, MongoDB, Post
 - The user's standing instruction: when given a mockup, COPY IT AS IS. Do not substitute copy, layout, case or imagery. Only deviate for accessibility (and say so). Change only what was asked, on the viewport that was asked (the user said mobile was fine when a desktop-only change was requested).
 - Hero is copied from the second hero mockup: wordmark header (serif "ILYFE" + "GLOBAL CONSULTS LTD" + gold line), eyebrow "INTERNATIONAL OPPORTUNITIES CONSULTANCY", headline "Make Your Next Move Abroad with Clarity and Confidence." (gold italic on the last two lines), sub-line, navy filled and outlined uppercase buttons, circle photo collage.
 - Header nav links: Home, Services, About, Opportunities, Contact (+ navy "Book a consultation" button). Defined once in `lib/site.ts` (`navLinks`), used by header, mobile menu and footer. No Destinations or Resources links.
-- Layout widths: header container up to 1600px (user wanted the nav wider); hero and trust strip up to 1240px with larger side padding; footer 1360px. Desktop hero text is vertically centred against the collage, with extra top padding (104px, desktop only).
+- Layout widths: header container up to 1600px (user wanted the nav wider); hero and trust strip up to 1296px with 28px side padding on desktop (about 56px from the edge on a 1352px screen); footer 1360px. Desktop hero text is vertically centred against the collage, with 52px top padding (desktop only; mobile stays 32px).
 - Hero on mobile: contents centred, smaller headline (text-4xl). User said mobile was fine as is. A NEW mobile design direction is wanted but not yet defined (see open questions).
 - Design tokens live in one place (`app/globals.css` theme or Tailwind config), not scattered.
 - No testimonials section until real, permitted testimonials exist. Do not invent any.
@@ -75,7 +75,7 @@ Accessibility (contrast calculated, not estimated): gold #C8962E on cream is 2.4
 - Domain name.
 - How often the client will update opportunities.
 - Email delivery provider (e.g. Resend or SMTP) and the sending address.
-- Whether the footer width (1360px) should match the hero (1240px).
+- Whether the footer width (1360px) should match the hero (1296px).
 - Real testimonials, and permission to use them.
 
 ## 9. Status
