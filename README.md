@@ -57,6 +57,8 @@ Accessibility warning: gold #C8962E on cream is roughly 2.5:1 contrast (my estim
 ## 7. Assets
 - `public/logo.png`: recovered from the old site, only 140x124px with a navy background. Need an SVG or higher-resolution original.
 - `public/ceo.jpg`: 480x548 portrait of Mrs Ife, recovered from the old site.
+- `public/images/hero-*.jpg`: TEMPORARY crops from the hero mockup, used by `HeroCollage`.
+- `public/images/service-*.jpg` (immigration, employment, study, travel, assessment): TEMPORARY, low-resolution crops (about 250 to 350px wide) from the Services mockup. Replace with original photos at roughly 800px wide or more, keeping the same file names (or update `lib/services.ts`).
 
 ## 8. Open questions
 - Success metric.
@@ -73,7 +75,9 @@ Accessibility warning: gold #C8962E on cream is roughly 2.5:1 contrast (my estim
 - [ ] Verify Tailwind works (add a Tailwind class to `app/page.tsx`, confirm it styles in `npm run dev`)
 - [ ] Design tokens + two fonts in `app/layout.tsx` and `app/globals.css`
 - [ ] Header, footer, layout
-- [ ] Homepage sections, then /services, /about, /opportunities, /contact
+- [x] Homepage: Hero, Trust strip, Services overview (see section 11)
+- [ ] Homepage: How We Work, Why ILYFE, FAQ plus final CTA
+- [ ] Pages: /services, /about, /opportunities, /contact (nav and cards already link to these)
 - [ ] Enquiry form with email delivery
 - [ ] Privacy and Terms pages
 - [ ] Deploy to Vercel, accessibility and performance checks
@@ -84,3 +88,24 @@ Accessibility warning: gold #C8962E on cream is roughly 2.5:1 contrast (my estim
 - Avoid unnecessary dependencies. Do not invent APIs or files.
 - When debugging, find the actual cause first and suggest the smallest reliable fix.
 - Test commands: `npm run dev`, `npm run lint`, `npm run build`.
+
+## 11. Homepage build log and component map
+Update this section whenever a section or component is added or changed. Homepage order in `app/page.tsx`: `Hero`, `TrustStrip`, `Services` (more to come, see section 9).
+
+| Component | File | Notes |
+|---|---|---|
+| Hero | `components/Hero.tsx`, `HeroCollage.tsx` | Headline, two CTAs, circle photo collage (temporary mockup crops). |
+| Trust strip | `components/TrustStrip.tsx` | Four claims the business can stand behind. No invented stats. |
+| Services overview | `components/Services.tsx` | Added in branch `feat/services-section`. See below. |
+
+### Services overview (homepage)
+- **Source design:** approved Services mockup: eyebrow "Our services", big "Services" heading, intro text on the right, then five numbered rows (01/ to 05/), each with a thumbnail, title, one-line description and an arrow button. Row 01 is the featured row (warm gradient background, gold arrow button, three small tags: Visa guidance, Document support, Application process).
+- **Data:** `lib/services.ts` (`services` array: `slug`, `title`, `description`, `image`, optional `highlights`). Change wording or order there, not in the component. The future `/services` page should reuse this array. Wording follows `docs/content-facts.md`. This is separate from `serviceNames` in `lib/site.ts`, which are the longer names used in the footer.
+- **Styling:** uses only existing tokens and fonts: `font-display` (Playfair) for the heading and card titles, Inter for body text, `text-navy` headings, `text-gold-text` for gold text (passes contrast), `bg-gold` with `text-navy` for the featured arrow button. The mockup used a heavy bold sans for headings; we deliberately kept Playfair to stay consistent with the Hero. Layout matches Hero: `max-w-[1240px]`, `px-5 sm:px-10 lg:px-14`.
+- **Links:** each card links to `/services#<slug>`. The `/services` page does not exist yet. When it is built, give each service section an `id` equal to its `slug`.
+- **Accessibility:** the whole card is clickable through one real link (the title) using a stretched `::after`, so screen readers hear a single link per card, not a long one. Numbers, arrows, tick icons and thumbnails are decorative (`aria-hidden` or empty alt). The focus ring shows on the card.
+- **Responsive:** below `sm` each card stacks (number, image, text, arrow). From `sm` up it is a row.
+- **Not done / to verify:**
+  - Thumbnails are temporary, low-resolution mockup crops (see section 7).
+  - `npm run lint` and `tsc --noEmit` pass. A full `npm run build` and a visual check in the browser were NOT run by the author of this change (the build environment could not reach Google Fonts). Run `npm run build` and look at the section at mobile, tablet and desktop widths before merging.
+  - Intro copy says "End-to-end ... services". That is wording from the mockup. Confirm the owner is happy with that claim.
