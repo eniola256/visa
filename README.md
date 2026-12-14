@@ -58,6 +58,7 @@ Accessibility warning: gold #C8962E on cream is roughly 2.5:1 contrast (my estim
 - `public/logo.png`: recovered from the old site, only 140x124px with a navy background. Need an SVG or higher-resolution original.
 - `public/ceo.jpg`: 480x548 portrait of Mrs Ife, recovered from the old site.
 - `public/images/hero-*.jpg`: TEMPORARY crops from the hero mockup, used by `HeroCollage`.
+- `public/images/opp-*.jpg` (hero, cta and one per opportunity): TEMPORARY, low-resolution crops from the Opportunities mockup. Replace with original photos, keeping the file names (or update `lib/opportunities.ts`). The hero and CTA images are the most visible; they need roughly 1400px wide originals.
 - `public/images/service-*.jpg` (immigration, employment, study, travel, assessment): TEMPORARY, low-resolution crops (about 250 to 350px wide) from the Services mockup. Replace with original photos at roughly 800px wide or more, keeping the same file names (or update `lib/services.ts`).
 
 ## 8. Open questions
@@ -68,6 +69,8 @@ Accessibility warning: gold #C8962E on cream is roughly 2.5:1 contrast (my estim
 - How often the client will update opportunities.
 - Email delivery provider (e.g. Resend or SMTP) and the sending address.
 - Real testimonials, and permission to use them.
+- Final list of opportunities. The mockup shows 7 (see section 12); the old site had 6 different ones. Confirm which are real, current offers.
+- "Childbirth Abroad (Birth Tourism)": owner to confirm this is an offering they want to publish and that the wording is acceptable, since rules on travelling to give birth vary by country and can change.
 
 ## 9. Status
 - [x] Planning, homepage structure, content extraction
@@ -77,7 +80,8 @@ Accessibility warning: gold #C8962E on cream is roughly 2.5:1 contrast (my estim
 - [ ] Header, footer, layout
 - [x] Homepage: Hero, Trust strip, Services overview (see section 11)
 - [ ] Homepage: How We Work, Why ILYFE, FAQ plus final CTA
-- [ ] Pages: /services, /about, /opportunities, /contact (nav and cards already link to these)
+- [x] /opportunities page, built from the approved mockup (see section 12)
+- [ ] Pages: /services, /about, /contact (nav, cards and CTAs already link to these)
 - [ ] Enquiry form with email delivery
 - [ ] Privacy and Terms pages
 - [ ] Deploy to Vercel, accessibility and performance checks
@@ -115,3 +119,27 @@ Update this section whenever a section or component is added or changed. Homepag
   - A full `npm run build` was NOT run by the author of this change (the build environment could not reach Google Fonts, so the screenshots used fallback fonts). Run `npm run build` and look at the section with Playfair loaded before merging.
   - The tick tags on rows 02 to 05 are shortened from the service lists in `docs/content-facts.md`; row 01's tags come from the mockup. Confirm wording with the owner.
   - Intro copy says "End-to-end ... services". That is wording from the mockup. Confirm the owner is happy with that claim.
+
+## 12. Opportunities page (`/opportunities`)
+Added in branch `feat/opportunities-page` (branched from `feat/services-section`, so merge that one first). The existing header and footer are used as they are (`app/layout.tsx`); the mockup's own nav and footer were NOT copied. The mockup's nav items (Countries, dropdowns) and footer placeholders (info@ilyfeglobalconsults.com, +234 800 000 0000, "Lagos, Nigeria") are ignored on purpose; real details stay in `lib/site.ts`.
+
+- **Source design:** approved Opportunities mockup (hero, seven opportunity rows, "How it works" panel, navy CTA banner).
+- **Files:**
+  - `app/opportunities/page.tsx` composes the page and sets the page title and description.
+  - `components/OpportunitiesHero.tsx`: breadcrumb, eyebrow, H1 "Opportunities Beyond Borders.", intro, photo that fades into the cream background.
+  - `components/OpportunityList.tsx`: the seven rows (image, number badge, title, italic subtitle, description, "Enquiry" button).
+  - `components/OpportunitiesProcess.tsx`: "From Enquiry to Opportunity" with four icon steps.
+  - `components/OpportunitiesCta.tsx`: "Not sure which opportunity is right for you?" banner with Book a consultation (to `/contact`) and Chat on WhatsApp (`site.whatsappUrl`), plus the disclaimer.
+  - `components/ArrowIcon.tsx`: shared decorative arrow for buttons.
+  - `lib/opportunities.ts`: the data (`opportunities` and `opportunitySteps`). Change wording, order or add or remove rows there only. This is the "one data file" decision from section 4.
+  - `lib/site.ts`: added `disclaimer` (the wording required by section 6), shown under the CTA banner.
+- **Styling:** existing tokens and fonts only. Playfair for headings, Inter for body, `text-navy` headings, `text-gold-text` for gold text, `bg-gold/15` for the number badges and the "How it works" panel (same warm tint as the open Services row), navy buttons identical to the Hero CTA. The mockup used a bold sans for row titles; we kept Playfair for consistency with the rest of the site.
+- **Enquiry buttons:** link to `/contact?opportunity=<slug>`. The contact page and email form do not exist yet. When built, the form should read the `opportunity` search param (in Next.js 16, `searchParams` is a Promise) and pre-select that opportunity. Slugs are in `lib/opportunities.ts`.
+- **Responsive:** from `lg` each row is one line (image, title, description with a left divider, button). Below `lg` rows stack and the button goes full width. The hero photo moves under the text on small screens.
+- **Accessibility:** one H1, each row has an H2, decorative images use empty alt text, number badges and icons are `aria-hidden`, each Enquiry button has hidden text naming its opportunity, the WhatsApp link announces that it opens in a new tab.
+- **Checked:** `npm run lint` and `tsc --noEmit` pass. Page screenshots reviewed at 1280, 820 and 390px wide (no horizontal overflow on mobile).
+- **Not done / to verify:**
+  - A full `npm run build` was NOT run by the author (the build environment could not reach Google Fonts; screenshots used fallback fonts). Run it and view the page with Playfair loaded before merging.
+  - All photos are temporary, low-resolution mockup crops (section 7). Expect soft images on large screens until replaced.
+  - Content: the mockup's seven opportunities differ from the old site's six (`docs/content-facts.md`). Wording is the mockup's. The owner must confirm the list, the "Childbirth Abroad (Birth Tourism)" item (see section 8), and claims such as "lawful employment" and "visa sponsorship" before launch.
+  - Nothing here claims outcomes. Keep it that way when editing.

@@ -16,6 +16,10 @@ export const site = {
   copyrightYear: 2026,
 } as const;
 
+// Keep this wording (README, section 6). Shown near calls to action.
+export const disclaimer =
+  "We provide advisory and administrative support. Visa decisions are made solely by the relevant authorities, and we cannot guarantee outcomes.";
+
 export const navLinks = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
