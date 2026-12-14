@@ -7,7 +7,7 @@ export type Service = {
   title: string;
   description: string;
   image: string;
-  highlights?: readonly string[]; // small tags, shown on the featured (first) card only
+  highlights: readonly string[]; // small tags shown inside the expanded card (from docs/content-facts.md)
 };
 
 export const services: readonly Service[] = [
@@ -25,6 +25,7 @@ export const services: readonly Service[] = [
     description:
       "Support with overseas job opportunities, CV preparation, interview guidance and employer processes.",
     image: "/images/service-employment.jpg",
+    highlights: ["Genuine overseas roles", "CV tailoring", "Interview and sponsorship prep"],
   },
   {
     slug: "study-abroad",
@@ -32,6 +33,7 @@ export const services: readonly Service[] = [
     description:
       "Guidance on school selection, admissions, scholarships and student visa requirements.",
     image: "/images/service-study.jpg",
+    highlights: ["School selection", "Scholarships", "Student visa guidance"],
   },
   {
     slug: "travel-documentation",
@@ -39,6 +41,7 @@ export const services: readonly Service[] = [
     description:
       "Assistance with passports, travel forms, bookings and other essential travel documents.",
     image: "/images/service-travel.jpg",
+    highlights: ["Passport guidance", "Forms and supporting letters", "Bookings and document checks"],
   },
   {
     slug: "profile-assessment",
@@ -46,5 +49,6 @@ export const services: readonly Service[] = [
     description:
       "A personalised review of your goals, qualifications and options, with a clear plan for your next steps.",
     image: "/images/service-assessment.jpg",
+    highlights: ["One-to-one review", "Realistic action plan"],
   },
 ];
