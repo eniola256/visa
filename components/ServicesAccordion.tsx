@@ -60,7 +60,7 @@ export default function ServicesAccordion() {
                 : "border-line bg-white"
             }`}
           >
-            <div className="grid gap-4 sm:grid-cols-[3.5rem_11rem_1fr_auto] sm:items-center sm:gap-6 lg:grid-cols-[5rem_15rem_1fr_auto] lg:gap-8">
+            <div className="grid gap-4 sm:grid-cols-[3.5rem_11rem_1fr_auto] sm:items-center sm:gap-6 lg:grid-cols-[4.5rem_13rem_1fr_auto] lg:gap-8">
               <span
                 aria-hidden
                 className={`text-2xl font-semibold tabular-nums transition-colors lg:text-3xl ${
@@ -75,7 +75,7 @@ export default function ServicesAccordion() {
                   src={s.image}
                   alt=""
                   fill
-                  sizes="(min-width: 1024px) 240px, (min-width: 640px) 176px, 90vw"
+                  sizes="(min-width: 1024px) 208px, (min-width: 640px) 176px, 90vw"
                   className="object-cover"
                 />
               </div>
@@ -106,22 +106,23 @@ export default function ServicesAccordion() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <div className="mt-3 rounded-xl border border-line/70 bg-white/70 p-4">
-                      <p className="max-w-md text-sm leading-relaxed text-muted sm:text-base">
+                    <div className="mt-3 rounded-xl bg-white/70 p-4">
+                      <p className="max-w-md text-sm leading-relaxed text-navy sm:text-base">
                         {s.description}
                       </p>
-                      <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-ink">
-                        {s.highlights.map((h) => (
-                          <li key={h} className="flex items-center gap-2">
-                            <Tick />
-                            {h}
-                          </li>
-                        ))}
-                      </ul>
-                      <div className="mt-4 flex justify-end">
+                      {/* Tags on the left, button beside them on the right. Wraps below on narrow screens. */}
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-5 gap-y-3">
+                        <ul className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-medium text-ink">
+                          {s.highlights.map((h) => (
+                            <li key={h} className="flex items-center gap-2">
+                              <Tick />
+                              {h}
+                            </li>
+                          ))}
+                        </ul>
                         <Link
                           href={`/services#${s.slug}`}
-                          className="inline-flex items-center gap-2 rounded-lg bg-navy px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-navy/90"
+                          className="ml-auto inline-flex items-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-navy/90"
                         >
                           Learn more <span className="sr-only">about {s.title}</span>
                           <Arrow className="h-4 w-4" />

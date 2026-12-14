@@ -25,7 +25,7 @@ export const services: readonly Service[] = [
     description:
       "Support with overseas job opportunities, CV preparation, interview guidance and employer processes.",
     image: "/images/service-employment.jpg",
-    highlights: ["Genuine overseas roles", "CV tailoring", "Interview and sponsorship prep"],
+    highlights: ["Genuine roles", "CV tailoring", "Interview prep"],
   },
   {
     slug: "study-abroad",
@@ -41,7 +41,7 @@ export const services: readonly Service[] = [
     description:
       "Assistance with passports, travel forms, bookings and other essential travel documents.",
     image: "/images/service-travel.jpg",
-    highlights: ["Passport guidance", "Forms and supporting letters", "Bookings and document checks"],
+    highlights: ["Passport guidance", "Travel forms", "Bookings and checks"],
   },
   {
     slug: "profile-assessment",

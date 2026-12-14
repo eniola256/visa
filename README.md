@@ -113,5 +113,5 @@ Update this section whenever a section or component is added or changed. Homepag
 - **Not done / to verify:**
   - Thumbnails are temporary, low-resolution mockup crops (see section 7).
   - A full `npm run build` was NOT run by the author of this change (the build environment could not reach Google Fonts, so the screenshots used fallback fonts). Run `npm run build` and look at the section with Playfair loaded before merging.
-  - The tick tags on rows 02 to 05 are taken from the service lists in `docs/content-facts.md`; row 01's tags come from the mockup. Confirm wording with the owner.
+  - The tick tags on rows 02 to 05 are shortened from the service lists in `docs/content-facts.md`; row 01's tags come from the mockup. Confirm wording with the owner.
   - Intro copy says "End-to-end ... services". That is wording from the mockup. Confirm the owner is happy with that claim.
