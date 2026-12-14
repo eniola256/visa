@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { navLinks, serviceNames, site } from "@/lib/site";
+import { navLinks, site, supportLinks } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -13,11 +13,15 @@ export default function Footer() {
 
         <div>
           <h2 className="text-sm font-semibold uppercase tracking-widest text-gold-light">
-            Services
+            Support
           </h2>
-          <ul className="mt-3 space-y-2 text-sm text-white/80">
-            {serviceNames.map((s) => (
-              <li key={s}>{s}</li>
+          <ul className="mt-3 space-y-2 text-sm">
+            {supportLinks.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="text-white/80 hover:text-white">
+                  {l.label}
+                </Link>
+              </li>
             ))}
           </ul>
         </div>

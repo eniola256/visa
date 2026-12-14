@@ -28,6 +28,13 @@ export const navLinks = [
   { href: "/contact", label: "Contact" },
 ] as const;
 
+// Footer "Support" column.
+export const supportLinks = [
+  { href: "/#faq", label: "FAQ" },
+  { href: "/privacy", label: "Privacy Policy" },
+  { href: "/terms", label: "Terms & Conditions" },
+  { href: "/refund-policy", label: "Refund Policy" },
+] as const;
 
 export const serviceNames = [
   "Immigration and visa application support",

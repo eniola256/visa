@@ -85,7 +85,8 @@ Accessibility warning: gold #C8962E on cream is roughly 2.5:1 contrast (my estim
   - [x] Step 1: page layout and booking form. Nothing is sent yet; the submit button is disabled. **Do not deploy as a working form.**
   - [ ] Step 2: tabs and `?opportunity=` preselection, stop past dates and weekends
   - [ ] Step 3: email delivery
-- [ ] Privacy and Terms pages
+- [x] Privacy Policy, Terms & Conditions, Refund Policy pages (see section 14; Refund text incomplete)
+- [ ] FAQ content (blank `#faq` anchor on the homepage)
 - [ ] Deploy to Vercel, accessibility and performance checks
 
 ## 10. Working rules
@@ -110,7 +111,7 @@ Update this section whenever a section or component is added or changed. Homepag
 - **Files:**
   - `components/Services.tsx` is the section header (server component).
   - `components/ServicesAccordion.tsx` is the interactive list (`"use client"`, one `useState` holding the open service's slug).
-  - `lib/services.ts` holds the data (`services` array: `slug`, `title`, `description`, `image`, `highlights`). Change wording or order there, not in the components. Wording follows `docs/content-facts.md`; the future `/services` page should reuse this array. This is separate from `serviceNames` in `lib/site.ts`, which are the longer names used in the footer.
+  - `lib/services.ts` holds the data (`services` array: `slug`, `title`, `description`, `image`, `highlights`). Change wording or order there, not in the components. Wording follows `docs/content-facts.md`; the future `/services` page should reuse this array. This is separate from `serviceNames` in `lib/site.ts`, which are the longer names used in the enquiry dropdown.
 - **Styling:** only existing tokens and fonts: `font-display` (Playfair) for the heading and card titles, Inter for body text, `text-navy` headings, `text-gold-text` for gold text (passes contrast), `bg-gold` with `text-navy` for the open row's arrow button. The mockup used a heavy bold sans for headings; we deliberately kept Playfair to stay consistent with the Hero. Layout matches Hero: `max-w-[1240px]`, `px-5 sm:px-10 lg:px-14`.
 - **Links:** "Learn more" goes to `/services#<slug>`. The `/services` page does not exist yet. When it is built, give each service section an `id` equal to its `slug`.
 - **Accessibility:** standard accordion pattern. The title is a `<button>` inside the `<h3>` with `aria-expanded` and `aria-controls`; the panel is `role="region"`. A stretched `::after` makes the whole row clickable, while the panel sits above it (`z-10`) so "Learn more" stays clickable. Closed panels use `inert`, so their links cannot be tabbed to or read. Height animates with `grid-template-rows` (0fr to 1fr) and respects `prefers-reduced-motion`. Numbers, arrows, tick icons and thumbnails are decorative. The focus ring shows on the row for keyboard focus only.
@@ -147,7 +148,7 @@ Added in branch `feat/opportunities-page` (branched from `feat/services-section`
   - Nothing here claims outcomes. Keep it that way when editing.
 
 ## 13. Booking & Enquiry page (`/contact`)
-Added in branch `feat/booking-page` (branched from `feat/opportunities-page`). Header and footer are unchanged; do not change them unless the owner asks.
+Added in branch `feat/booking-page` (branched from `feat/opportunities-page`). Do not change the header or footer unless the owner asks.
 
 - **Why `/contact`:** the nav and "Book a consultation" buttons already point there.
 - **Design:** layout follows the written booking brief (intro column, form with two tabs, "What Happens Next?"), styled like the booking mockup. Fonts stay Playfair + Inter.
@@ -160,3 +161,16 @@ Added in branch `feat/booking-page` (branched from `feat/opportunities-page`). H
 - **Not in this version:** database, accounts, payments, dashboard, automated eligibility decisions.
 - **Files:** `app/contact/page.tsx`, `components/EnquiryForm.tsx`.
 - **To verify:** intro, benefit and privacy wording with the owner. A Privacy page is needed before collecting real enquiries.
+
+## 14. Legal pages and footer
+Added in branch `feat/legal-pages`. At the owner's request the footer's "Services" list was replaced by a "Support" column (`supportLinks` in `lib/site.ts`): FAQ, Privacy Policy, Terms & Conditions, Refund Policy.
+
+- **Routes:** `/privacy`, `/terms`, `/refund-policy`. FAQ points to `/#faq`, an empty section on the homepage.
+- **Text:** `lib/legal.ts`, as supplied by the owner. Layout: `components/LegalPage.tsx`. Plain reading layout, on purpose.
+- **Must fix before launch:**
+  - Refund Policy, end of 3.6: a stray "If a" was left out. Confirm whether a sentence is missing.
+  - Refund Policy, 3.11: the supplied text stops mid-sentence ("...fairly, transparently a"). The unfinished sentence is left out. Get the rest, and anything after 3.11.
+  - Refund Policy 3.9 mentions an "official support address" without giving it.
+  - No effective date on any policy, though the Privacy Policy says revisions will carry one.
+  - Have someone qualified review all three, including against Nigeria's data protection law.
+

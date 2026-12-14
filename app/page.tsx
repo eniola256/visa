@@ -8,6 +8,8 @@ export default function Home() {
       <Hero />
       <TrustStrip />
       <Services />
+      {/* FAQ goes here. Intentionally blank for now; the footer link points to it. */}
+      <section id="faq" className="scroll-mt-24" />
     </main>
   );
 }
