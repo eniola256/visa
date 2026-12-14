@@ -184,7 +184,7 @@ Added in branch `feat/about-page` (branched from `main` after PR #8). The existi
   - Content is taken from the inspiration. Nothing claims outcomes, numbers or years. The seven values extend the old three (section 8).
   - No team or CEO section yet.
 
-## 14. Legal pages and footer
+## 15. Legal pages and footer
 Added in branch `feat/legal-pages`. At the owner's request the footer's "Services" list was replaced by a "Support" column (`supportLinks` in `lib/site.ts`): FAQ, Privacy Policy, Terms & Conditions, Refund Policy.
 
 - **Routes:** `/privacy`, `/terms`, `/refund-policy`. FAQ points to `/#faq`, an empty section on the homepage.
