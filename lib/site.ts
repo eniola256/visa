@@ -17,6 +17,7 @@ export const site = {
 } as const;
 
 export const navLinks = [
+  { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
   { href: "/about", label: "About" },
   { href: "/opportunities", label: "Opportunities" },
