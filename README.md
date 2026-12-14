@@ -59,6 +59,7 @@ Accessibility warning: gold #C8962E on cream is roughly 2.5:1 contrast (my estim
 - `public/ceo.jpg`: 480x548 portrait of Mrs Ife, recovered from the old site.
 - `public/images/hero-*.jpg`: TEMPORARY crops from the hero mockup, used by `HeroCollage`.
 - `public/images/opp-*.jpg` (hero, cta and one per opportunity): TEMPORARY, low-resolution crops from the Opportunities mockup. Replace with original photos, keeping the file names (or update `lib/opportunities.ts`). The hero and CTA images are the most visible; they need roughly 1400px wide originals.
+- `public/images/about-hero.jpg`: hero image for `/about` (aeroplane over a world map with landmarks), supplied by the owner and resized to 1600px wide. Rights to use it are unconfirmed (see section 8).
 - `public/images/service-*.jpg` (immigration, employment, study, travel, assessment): TEMPORARY, low-resolution crops (about 250 to 350px wide) from the Services mockup. Replace with original photos at roughly 800px wide or more, keeping the same file names (or update `lib/services.ts`).
 
 ## 8. Open questions
@@ -69,6 +70,7 @@ Accessibility warning: gold #C8962E on cream is roughly 2.5:1 contrast (my estim
 - How often the client will update opportunities.
 - Resend account (whose email?) and the sending address once there is a domain.
 - Real testimonials, and permission to use them.
+- About page: confirm the owner owns or has a licence for `about-hero.jpg`; confirm the seven core values (the old site had three: Transparency, Professionalism, Accountability); and decide whether to add a short profile of Mrs Ife (needs her full name and title, see above).
 - Final list of opportunities. The mockup shows 7 (see section 12); the old site had 6 different ones. Confirm which are real, current offers.
 - "Childbirth Abroad (Birth Tourism)": owner to confirm this is an offering they want to publish and that the wording is acceptable, since rules on travelling to give birth vary by country and can change.
 
@@ -80,7 +82,8 @@ Accessibility warning: gold #C8962E on cream is roughly 2.5:1 contrast (my estim
 - [x] Homepage: Hero, Trust strip, Services overview (see section 11)
 - [ ] Homepage: How We Work, Why ILYFE, FAQ plus final CTA
 - [x] /opportunities page, built from the approved mockup (see section 12)
-- [ ] Pages: /services, /about (nav, cards and CTAs already link to these)
+- [x] /about page, built from the owner's editorial inspiration (see section 14)
+- [ ] Pages: /services (nav, cards and CTAs already link to it)
 - [ ] `/contact` booking and enquiry page (see section 13)
   - [x] Step 1: page layout and booking form. Nothing is sent yet; the submit button is disabled. **Do not deploy as a working form.**
   - [ ] Step 2: tabs and `?opportunity=` preselection, stop past dates and weekends
@@ -160,3 +163,23 @@ Added in branch `feat/booking-page` (branched from `feat/opportunities-page`). H
 - **Not in this version:** database, accounts, payments, dashboard, automated eligibility decisions.
 - **Files:** `app/contact/page.tsx`, `components/EnquiryForm.tsx`.
 - **To verify:** intro, benefit and privacy wording with the owner. A Privacy page is needed before collecting real enquiries.
+
+## 14. About page (`/about`)
+Added in branch `feat/about-page` (branched from `main` after PR #8). The existing header and footer are used as they are. The inspiration's own nav was NOT copied.
+
+- **Source design:** the owner's editorial "About Us" inspiration (large serif headlines, short rule above each small label, thin dividers between sections, numbered columns). The owner did not like an earlier About page made by another tool, so this is a fresh build. Fonts and colours stay ours: Playfair headings, Inter body, navy text and buttons, gold accents. The inspiration's black buttons and serif body text were deliberately NOT used.
+- **Sections, in order:** (1) hero: "ABOUT ILYFE", H1 "Facilitating Global Mobility. Creating Access to International Opportunities.", intro, "Enquire About Our Services" button, image; (2) What we do: four numbered columns; (3) Our approach; (4) Our core values: seven numbered items in three columns; (5) closing "Our Values. Our Commitment. Our Standard." with a "Get in Touch" button and the required disclaimer.
+- **Files:**
+  - `app/about/page.tsx` composes the page and sets the title and description.
+  - `components/AboutHero.tsx`, `AboutIntro.tsx` (What we do and Our approach), `AboutValues.tsx`, `AboutCta.tsx`.
+  - `components/AboutEyebrow.tsx`: the gold rule plus small label used above every heading.
+  - `lib/about.ts`: the content for "What we do" and the seven core values. Change wording or order there, not in the components.
+- **Image:** `public/images/about-hero.jpg` replaces the aeroplane photo in the inspiration, as the owner asked. It is cropped with `object-cover` and `object-[80%_center]` so the aeroplane and landmarks stay visible. It has a descriptive `alt` because it carries meaning. Its bright blue is stronger than the rest of the palette, so judge it in the browser.
+- **Links:** both buttons go to `/contact`.
+- **Accessibility:** one H1; each section has an H2 and each item an H3; the numbers (01, 02, ...) are decorative (`aria-hidden`); the lists are real `<ol>` lists.
+- **Responsive:** the hero and the two-column blocks stack below `lg`. The numbered grids go 4 and 3 columns on large screens, 2 on tablets and 1 on phones, with thin dividers that switch from vertical to horizontal.
+- **Checked:** `npm run lint` and `tsc --noEmit` pass. Screenshots reviewed at 1280, 820 and 390px wide with no horizontal overflow.
+- **Not done / to verify:**
+  - A full `npm run build` was NOT run by the author (the build environment cannot reach Google Fonts; screenshots used fallback fonts). Playfair is wider than the fallback, so the hero headline will probably wrap onto one more line than in the screenshots. Run `npm run build` and look at the page before merging.
+  - Content is taken from the inspiration. Nothing claims outcomes, numbers or years. The seven values extend the old three (section 8).
+  - No team or CEO section yet.
