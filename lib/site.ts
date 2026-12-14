@@ -16,7 +16,17 @@ export const site = {
   copyrightYear: 2026,
 } as const;
 
+// Header nav, as in the approved hero mockup.
+// Destinations points at /opportunities for now. /resources has no page yet.
 export const navLinks = [
+  { href: "/services", label: "Services" },
+  { href: "/opportunities", label: "Destinations" },
+  { href: "/resources", label: "Resources" },
+  { href: "/about", label: "About" },
+] as const;
+
+// Footer "Explore" column. Includes pages the header does not list.
+export const footerLinks = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
   { href: "/about", label: "About" },

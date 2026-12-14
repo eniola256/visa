@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { navLinks, serviceNames, site } from "@/lib/site";
+import { footerLinks, serviceNames, site } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -27,7 +27,7 @@ export default function Footer() {
             Explore
           </h2>
           <ul className="mt-3 space-y-2 text-sm">
-            {navLinks.map((l) => (
+            {footerLinks.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="text-white/80 hover:text-white">
                   {l.label}

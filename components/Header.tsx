@@ -1,54 +1,52 @@
-"use client"; // this file uses useState, which only works in the browser
+"use client"; // uses useState for the mobile menu
 
-import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { navLinks, site } from "@/lib/site";
+import { navLinks } from "@/lib/site";
+
+const cta =
+  "rounded-lg bg-navy px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-navy/90";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-cream/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-        <Link href="/" className="flex items-center gap-3" onClick={close}>
-          <Image
-            src="/logo.png"
-            alt=""
-            width={40}
-            height={40}
-            className="h-10 w-10 rounded-lg object-cover"
-          />
-          <span className="leading-tight">
-            <span className="block font-display text-lg text-navy">
-              {site.shortName}
-            </span>
-            <span className="block text-xs text-muted">RC: {site.rc}</span>
+    <header className="sticky top-0 z-50 bg-cream/95 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
+        <Link
+          href="/"
+          onClick={close}
+          aria-label="ILYFE Global Consults Ltd, home"
+          className="flex items-center gap-4"
+        >
+          <span className="font-display text-4xl leading-none tracking-tight text-ink">
+            ILYFE
           </span>
+          <span className="hidden text-[11px] font-medium uppercase tracking-[0.2em] text-ink sm:block">
+            Global Consults Ltd
+          </span>
+          <span aria-hidden className="hidden h-px w-14 bg-gold xl:block" />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
           {navLinks.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className="text-sm font-medium text-ink hover:text-gold-text"
+              className="text-xs font-medium uppercase tracking-[0.14em] text-ink hover:text-gold-text"
             >
               {l.label}
             </Link>
           ))}
-          <Link
-            href="/contact"
-            className="rounded-lg bg-gold px-4 py-2 text-sm font-semibold text-navy hover:brightness-95"
-          >
-            Book a consultation
+          <Link href="/contact" className={cta}>
+            Book a consultation <span aria-hidden>&#8599;</span>
           </Link>
         </nav>
 
         <button
           type="button"
-          className="rounded-lg border border-line px-3 py-2 text-sm font-medium text-navy md:hidden"
+          className="rounded-lg border border-line px-3 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-navy lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((v) => !v)}
@@ -61,7 +59,7 @@ export default function Header() {
         <nav
           id="mobile-nav"
           aria-label="Main"
-          className="border-t border-line bg-cream px-4 pb-4 md:hidden"
+          className="border-t border-line bg-cream px-4 pb-4 lg:hidden"
         >
           <ul className="flex flex-col">
             {navLinks.map((l) => (
@@ -69,7 +67,7 @@ export default function Header() {
                 <Link
                   href={l.href}
                   onClick={close}
-                  className="block border-b border-line py-3 text-ink"
+                  className="block border-b border-line py-3 text-sm font-medium uppercase tracking-[0.14em] text-ink"
                 >
                   {l.label}
                 </Link>
@@ -79,9 +77,9 @@ export default function Header() {
           <Link
             href="/contact"
             onClick={close}
-            className="mt-4 block rounded-lg bg-gold px-4 py-3 text-center font-semibold text-navy"
+            className={`${cta} mt-4 block text-center`}
           >
-            Book a consultation
+            Book a consultation <span aria-hidden>&#8599;</span>
           </Link>
         </nav>
       )}
