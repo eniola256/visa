@@ -4,8 +4,8 @@ import HeroCollage from "@/components/HeroCollage";
 export default function Hero() {
   return (
     <section aria-labelledby="hero-title" className="bg-cream">
-      <div className="mx-auto grid max-w-[1296px] items-center gap-12 px-5 pb-16 pt-8 sm:px-10 lg:px-7 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:pb-16 lg:pt-[52px]">
-        <div className="text-center lg:text-left">
+      <div className="mx-auto grid max-w-[1296px] items-center gap-12 px-10 pb-16 pt-8 sm:px-10 lg:px-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:pb-16 lg:pt-[52px]">
+        <div className="text-center lg:pl-2 lg:text-left">
           <p className="flex items-center justify-center gap-4 text-[11px] font-medium uppercase tracking-[0.2em] text-ink sm:text-xs sm:tracking-[0.22em] lg:justify-start">
             International opportunities consultancy
             <span aria-hidden className="hidden h-px w-14 bg-gold sm:block" />
