@@ -12,6 +12,8 @@ export const site = {
   addressLines: ["2nd Floor, 52-54 Isaac John Street", "Ikeja GRA, Lagos"],
   hours: "Mon to Fri, 9am to 5pm",
   instagramUrl: "https://www.instagram.com/ilyfeglobal",
+  // Update each January. A fixed value keeps the footer prerenderable (new Date() is not allowed there).
+  copyrightYear: 2026,
 } as const;
 
 export const navLinks = [

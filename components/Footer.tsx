@@ -77,7 +77,7 @@ export default function Footer() {
             outcomes.
           </p>
           <p className="mt-2">
-            &copy; {new Date().getFullYear()} {site.name}. All rights reserved.
+            &copy; {site.copyrightYear} {site.name}. All rights reserved.
           </p>
         </div>
       </div>
