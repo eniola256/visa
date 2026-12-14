@@ -100,7 +100,7 @@ Update this section whenever a section or component is added or changed. Homepag
 
 ### Services overview (homepage)
 - **Source design:** approved Services mockup for the look, plus the owner's hand sketch for the behaviour. Header: eyebrow "Our services", big "Services" heading, intro text on the right. Below it, five numbered rows (01/ to 05/).
-- **Behaviour (accordion, from the owner's sketch):** each row is collapsed by default, showing number, thumbnail, title and an arrow. Clicking a row opens it: the arrow turns to point down and turns gold, the row gets the warm cream-gold gradient, and an explanation box (description plus tick tags) and a "Learn more" link slide open. Only one row is open at a time, so the highlight moves to whichever row is clicked. Clicking the open row closes it. Row 01 starts open.
+- **Behaviour (accordion, from the owner's sketch):** each row is collapsed by default, showing number, thumbnail, title and an arrow. Clicking a row opens it: the arrow turns to point down and turns gold, the row gets the warm cream-gold gradient, and an explanation box slides open, containing the description, tick tags and a "Learn more" link at its bottom right. Only one row is open at a time, so the highlight moves to whichever row is clicked. Clicking the open row closes it. Row 01 starts open.
 - **Files:**
   - `components/Services.tsx` is the section header (server component).
   - `components/ServicesAccordion.tsx` is the interactive list (`"use client"`, one `useState` holding the open service's slug).

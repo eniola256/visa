@@ -118,15 +118,15 @@ export default function ServicesAccordion() {
                           </li>
                         ))}
                       </ul>
-                    </div>
-                    <div className="mt-3 flex justify-end">
-                      <Link
-                        href={`/services#${s.slug}`}
-                        className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-navy hover:text-gold-text"
-                      >
-                        Learn more <span className="sr-only">about {s.title}</span>
-                        <Arrow className="h-4 w-4" />
-                      </Link>
+                      <div className="mt-4 flex justify-end">
+                        <Link
+                          href={`/services#${s.slug}`}
+                          className="inline-flex items-center gap-2 rounded-lg bg-navy px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-navy/90"
+                        >
+                          Learn more <span className="sr-only">about {s.title}</span>
+                          <Arrow className="h-4 w-4" />
+                        </Link>
+                      </div>
                     </div>
                   </div>
                 </div>
