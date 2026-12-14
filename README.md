@@ -57,6 +57,9 @@ Accessibility warning: gold #C8962E on cream is roughly 2.5:1 contrast (my estim
 ## 7. Assets
 - `public/logo.png`: recovered from the old site, only 140x124px with a navy background. Need an SVG or higher-resolution original.
 - `public/ceo.jpg`: 480x548 portrait of Mrs Ife, recovered from the old site.
+- `public/images/hero-*.jpg`: TEMPORARY crops from the hero mockup, used by `HeroCollage`.
+- `public/images/opp-*.jpg` (hero, cta and one per opportunity): TEMPORARY, low-resolution crops from the Opportunities mockup. Replace with original photos, keeping the file names (or update `lib/opportunities.ts`). The hero and CTA images are the most visible; they need roughly 1400px wide originals.
+- `public/images/service-*.jpg` (immigration, employment, study, travel, assessment): TEMPORARY, low-resolution crops (about 250 to 350px wide) from the Services mockup. Replace with original photos at roughly 800px wide or more, keeping the same file names (or update `lib/services.ts`).
 
 ## 8. Open questions
 - Success metric.
@@ -64,17 +67,24 @@ Accessibility warning: gold #C8962E on cream is roughly 2.5:1 contrast (my estim
 - Mrs Ife's full name and title for the site.
 - Domain name.
 - How often the client will update opportunities.
-- Email delivery provider (e.g. Resend or SMTP) and the sending address.
+- Resend account (whose email?) and the sending address once there is a domain.
 - Real testimonials, and permission to use them.
+- Final list of opportunities. The mockup shows 7 (see section 12); the old site had 6 different ones. Confirm which are real, current offers.
+- "Childbirth Abroad (Birth Tourism)": owner to confirm this is an offering they want to publish and that the wording is acceptable, since rules on travelling to give birth vary by country and can change.
 
 ## 9. Status
 - [x] Planning, homepage structure, content extraction
 - [x] Project created with create-next-app (`visa`), pushing to GitHub
-- [ ] Verify Tailwind works (add a Tailwind class to `app/page.tsx`, confirm it styles in `npm run dev`)
-- [ ] Design tokens + two fonts in `app/layout.tsx` and `app/globals.css`
-- [ ] Header, footer, layout
-- [ ] Homepage sections, then /services, /about, /opportunities, /contact
-- [ ] Enquiry form with email delivery
+- [x] Tailwind, design tokens, two fonts
+- [x] Header, footer, layout
+- [x] Homepage: Hero, Trust strip, Services overview (see section 11)
+- [ ] Homepage: How We Work, Why ILYFE, FAQ plus final CTA
+- [x] /opportunities page, built from the approved mockup (see section 12)
+- [ ] Pages: /services, /about (nav, cards and CTAs already link to these)
+- [ ] `/contact` booking and enquiry page (see section 13)
+  - [x] Step 1: page layout and booking form. Nothing is sent yet; the submit button is disabled. **Do not deploy as a working form.**
+  - [ ] Step 2: tabs and `?opportunity=` preselection, stop past dates and weekends
+  - [ ] Step 3: email delivery
 - [ ] Privacy and Terms pages
 - [ ] Deploy to Vercel, accessibility and performance checks
 
@@ -84,3 +94,69 @@ Accessibility warning: gold #C8962E on cream is roughly 2.5:1 contrast (my estim
 - Avoid unnecessary dependencies. Do not invent APIs or files.
 - When debugging, find the actual cause first and suggest the smallest reliable fix.
 - Test commands: `npm run dev`, `npm run lint`, `npm run build`.
+
+## 11. Homepage build log and component map
+Update this section whenever a section or component is added or changed. Homepage order in `app/page.tsx`: `Hero`, `TrustStrip`, `Services` (more to come, see section 9).
+
+| Component | File | Notes |
+|---|---|---|
+| Hero | `components/Hero.tsx`, `HeroCollage.tsx` | Headline, two CTAs, circle photo collage (temporary mockup crops). |
+| Trust strip | `components/TrustStrip.tsx` | Four claims the business can stand behind. No invented stats. |
+| Services overview | `components/Services.tsx` | Added in branch `feat/services-section`. See below. |
+
+### Services overview (homepage)
+- **Source design:** approved Services mockup for the look, plus the owner's hand sketch for the behaviour. Header: eyebrow "Our services", big "Services" heading, intro text on the right. Below it, five numbered rows (01/ to 05/).
+- **Behaviour (accordion, from the owner's sketch):** each row is collapsed by default, showing number, thumbnail, title and an arrow. Clicking a row opens it: the arrow turns to point down and turns gold, the row gets the warm cream-gold gradient, and an explanation box slides open, containing the description, tick tags and a "Learn more" link at its bottom right. Only one row is open at a time, so the highlight moves to whichever row is clicked. Clicking the open row closes it. Row 01 starts open.
+- **Files:**
+  - `components/Services.tsx` is the section header (server component).
+  - `components/ServicesAccordion.tsx` is the interactive list (`"use client"`, one `useState` holding the open service's slug).
+  - `lib/services.ts` holds the data (`services` array: `slug`, `title`, `description`, `image`, `highlights`). Change wording or order there, not in the components. Wording follows `docs/content-facts.md`; the future `/services` page should reuse this array. This is separate from `serviceNames` in `lib/site.ts`, which are the longer names used in the footer.
+- **Styling:** only existing tokens and fonts: `font-display` (Playfair) for the heading and card titles, Inter for body text, `text-navy` headings, `text-gold-text` for gold text (passes contrast), `bg-gold` with `text-navy` for the open row's arrow button. The mockup used a heavy bold sans for headings; we deliberately kept Playfair to stay consistent with the Hero. Layout matches Hero: `max-w-[1240px]`, `px-5 sm:px-10 lg:px-14`.
+- **Links:** "Learn more" goes to `/services#<slug>`. The `/services` page does not exist yet. When it is built, give each service section an `id` equal to its `slug`.
+- **Accessibility:** standard accordion pattern. The title is a `<button>` inside the `<h3>` with `aria-expanded` and `aria-controls`; the panel is `role="region"`. A stretched `::after` makes the whole row clickable, while the panel sits above it (`z-10`) so "Learn more" stays clickable. Closed panels use `inert`, so their links cannot be tabbed to or read. Height animates with `grid-template-rows` (0fr to 1fr) and respects `prefers-reduced-motion`. Numbers, arrows, tick icons and thumbnails are decorative. The focus ring shows on the row for keyboard focus only.
+- **Responsive:** below `sm` each row stacks (number, image, title, panel) with the arrow in the top-right corner. From `sm` up it is a horizontal row.
+- **Checked:** `npm run lint` and `tsc --noEmit` pass. Clicking was tested in a headless browser (starts with row 1 open; clicking another moves the highlight; clicking the open one closes it) and desktop and mobile screenshots looked right.
+- **Not done / to verify:**
+  - Thumbnails are temporary, low-resolution mockup crops (see section 7).
+  - A full `npm run build` was NOT run by the author of this change (the build environment could not reach Google Fonts, so the screenshots used fallback fonts). Run `npm run build` and look at the section with Playfair loaded before merging.
+  - The tick tags on rows 02 to 05 are shortened from the service lists in `docs/content-facts.md`; row 01's tags come from the mockup. Confirm wording with the owner.
+  - Intro copy says "End-to-end ... services". That is wording from the mockup. Confirm the owner is happy with that claim.
+
+## 12. Opportunities page (`/opportunities`)
+Added in branch `feat/opportunities-page` (branched from `feat/services-section`, so merge that one first). The existing header and footer are used as they are (`app/layout.tsx`); the mockup's own nav and footer were NOT copied. The mockup's nav items (Countries, dropdowns) and footer placeholders (info@ilyfeglobalconsults.com, +234 800 000 0000, "Lagos, Nigeria") are ignored on purpose; real details stay in `lib/site.ts`.
+
+- **Source design:** approved Opportunities mockup (hero, seven opportunity rows, "How it works" panel, navy CTA banner).
+- **Files:**
+  - `app/opportunities/page.tsx` composes the page and sets the page title and description.
+  - `components/OpportunitiesHero.tsx`: breadcrumb, eyebrow, H1 "Opportunities Beyond Borders.", intro, photo that fades into the cream background.
+  - `components/OpportunityList.tsx`: the seven rows (image, number badge, title, italic subtitle, description, "Enquiry" button).
+  - `components/OpportunitiesProcess.tsx`: "From Enquiry to Opportunity" with four icon steps.
+  - `components/OpportunitiesCta.tsx`: "Not sure which opportunity is right for you?" banner with Book a consultation (to `/contact`) and Chat on WhatsApp (`site.whatsappUrl`), plus the disclaimer.
+  - `components/ArrowIcon.tsx`: shared decorative arrow for buttons.
+  - `lib/opportunities.ts`: the data (`opportunities` and `opportunitySteps`). Change wording, order or add or remove rows there only. This is the "one data file" decision from section 4.
+  - `lib/site.ts`: added `disclaimer` (the wording required by section 6), shown under the CTA banner.
+- **Styling:** existing tokens and fonts only. Playfair for headings, Inter for body, `text-navy` headings, `text-gold-text` for gold text, `bg-gold/15` for the number badges and the "How it works" panel (same warm tint as the open Services row), navy buttons identical to the Hero CTA. The mockup used a bold sans for row titles; we kept Playfair for consistency with the rest of the site.
+- **Enquiry buttons:** link to `/contact?opportunity=<slug>`. The contact page and email form do not exist yet. When built, the form should read the `opportunity` search param (in Next.js 16, `searchParams` is a Promise) and pre-select that opportunity. Slugs are in `lib/opportunities.ts`.
+- **Responsive:** from `lg` each row is one line (image, title, description with a left divider, button). Below `lg` rows stack and the button goes full width. The hero photo moves under the text on small screens.
+- **Accessibility:** one H1, each row has an H2, decorative images use empty alt text, number badges and icons are `aria-hidden`, each Enquiry button has hidden text naming its opportunity, the WhatsApp link announces that it opens in a new tab.
+- **Checked:** `npm run lint` and `tsc --noEmit` pass. Page screenshots reviewed at 1280, 820 and 390px wide (no horizontal overflow on mobile).
+- **Not done / to verify:**
+  - A full `npm run build` was NOT run by the author (the build environment could not reach Google Fonts; screenshots used fallback fonts). Run it and view the page with Playfair loaded before merging.
+  - All photos are temporary, low-resolution mockup crops (section 7). Expect soft images on large screens until replaced.
+  - Content: the mockup's seven opportunities differ from the old site's six (`docs/content-facts.md`). Wording is the mockup's. The owner must confirm the list, the "Childbirth Abroad (Birth Tourism)" item (see section 8), and claims such as "lawful employment" and "visa sponsorship" before launch.
+  - Nothing here claims outcomes. Keep it that way when editing.
+
+## 13. Booking & Enquiry page (`/contact`)
+Added in branch `feat/booking-page` (branched from `feat/opportunities-page`). Header and footer are unchanged; do not change them unless the owner asks.
+
+- **Why `/contact`:** the nav and "Book a consultation" buttons already point there.
+- **Design:** layout follows the written booking brief (intro column, form with two tabs, "What Happens Next?"), styled like the booking mockup. Fonts stay Playfair + Inter.
+- **Tab A, Book a Consultation:** name, email, phone, service, preferred date, preferred time, mode (online or in person), optional message.
+- **Tab B, Send an Enquiry (step 2):** name, email, phone, opportunity/service, message. No date or time.
+- **Dropdown:** `opportunities` from `lib/opportunities.ts`, `serviceNames` from `lib/site.ts`, and "Other".
+- **Preselection (step 2):** `/contact?opportunity=<slug>` selects that option and opens the enquiry tab. The visitor can still change it. With `cacheComponents` on, read `searchParams` inside `<Suspense>`.
+- **Date and time:** a preference in Lagos time, not a confirmed slot.
+- **Email (step 3):** Server Action with server-side validation and a spam honeypot. Proposed provider Resend, called with plain `fetch`. Without a verified domain it only delivers to the Resend account's own address. Show success only after the provider accepts the message, and prevent double submission.
+- **Not in this version:** database, accounts, payments, dashboard, automated eligibility decisions.
+- **Files:** `app/contact/page.tsx`, `components/EnquiryForm.tsx`.
+- **To verify:** intro, benefit and privacy wording with the owner. A Privacy page is needed before collecting real enquiries.
