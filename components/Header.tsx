@@ -1,6 +1,7 @@
 "use client"; // uses useState for the mobile menu
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { navLinks } from "@/lib/site";
 
@@ -9,6 +10,10 @@ const cta =
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  // "/" only matches the homepage; other links also match their sub-pages.
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
   const close = () => setOpen(false);
 
   return (
@@ -34,7 +39,10 @@ export default function Header() {
             <Link
               key={l.href}
               href={l.href}
-              className="text-xs font-medium uppercase tracking-[0.14em] text-ink hover:text-gold-text"
+              aria-current={isActive(l.href) ? "page" : undefined}
+              className={`border-b-2 pb-1 text-xs font-medium uppercase tracking-[0.14em] hover:text-gold-text ${
+                isActive(l.href) ? "border-gold text-navy" : "border-transparent text-ink"
+              }`}
             >
               {l.label}
             </Link>
@@ -67,7 +75,10 @@ export default function Header() {
                 <Link
                   href={l.href}
                   onClick={close}
-                  className="block border-b border-line py-3 text-sm font-medium uppercase tracking-[0.14em] text-ink"
+                  aria-current={isActive(l.href) ? "page" : undefined}
+                  className={`block border-b border-line py-3 text-sm font-medium uppercase tracking-[0.14em] ${
+                    isActive(l.href) ? "border-l-2 border-l-gold pl-3 text-navy" : "text-ink"
+                  }`}
                 >
                   {l.label}
                 </Link>

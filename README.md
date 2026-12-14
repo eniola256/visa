@@ -83,7 +83,7 @@ Accessibility warning: gold #C8962E on cream is roughly 2.5:1 contrast (my estim
 - [ ] Homepage: How We Work, Why ILYFE, FAQ plus final CTA
 - [x] /opportunities page, built from the approved mockup (see section 12)
 - [x] /about page, built from the owner's editorial inspiration (see section 14)
-- [ ] Pages: /services (nav, cards and CTAs already link to it)
+- [x] Pages: /services (see section 16)
 - [ ] `/contact` booking and enquiry page (see section 13)
   - [x] Step 1: page layout and booking form. Nothing is sent yet; the submit button is disabled. **Do not deploy as a working form.**
   - [ ] Step 2: tabs and `?opportunity=` preselection, stop past dates and weekends
@@ -116,7 +116,7 @@ Update this section whenever a section or component is added or changed. Homepag
   - `components/ServicesAccordion.tsx` is the interactive list (`"use client"`, one `useState` holding the open service's slug).
   - `lib/services.ts` holds the data (`services` array: `slug`, `title`, `description`, `image`, `highlights`). Change wording or order there, not in the components. Wording follows `docs/content-facts.md`; the future `/services` page should reuse this array. This is separate from `serviceNames` in `lib/site.ts`, which are the longer names used in the enquiry dropdown.
 - **Styling:** only existing tokens and fonts: `font-display` (Playfair) for the heading and card titles, Inter for body text, `text-navy` headings, `text-gold-text` for gold text (passes contrast), `bg-gold` with `text-navy` for the open row's arrow button. The mockup used a heavy bold sans for headings; we deliberately kept Playfair to stay consistent with the Hero. Layout matches Hero: `max-w-[1240px]`, `px-5 sm:px-10 lg:px-14`.
-- **Links:** "Learn more" goes to `/services#<slug>`. The `/services` page does not exist yet. When it is built, give each service section an `id` equal to its `slug`.
+- **Links:** each entry has an `href` in `lib/services.ts`; "Learn more" uses it. The homepage has five services but `/services` has six, so they are mapped by judgement: immigration-visa to `#visa-application-support`, international-employment to `#employment-work-permit-pathways`, study-abroad to `#international-education-admissions`, travel-documentation to `#passport-related-assistance`, profile-assessment to `/services` (no matching section). Confirm with the owner (see section 16).
 - **Accessibility:** standard accordion pattern. The title is a `<button>` inside the `<h3>` with `aria-expanded` and `aria-controls`; the panel is `role="region"`. A stretched `::after` makes the whole row clickable, while the panel sits above it (`z-10`) so "Learn more" stays clickable. Closed panels use `inert`, so their links cannot be tabbed to or read. Height animates with `grid-template-rows` (0fr to 1fr) and respects `prefers-reduced-motion`. Numbers, arrows, tick icons and thumbnails are decorative. The focus ring shows on the row for keyboard focus only.
 - **Responsive:** below `sm` each row stacks (number, image, title, panel) with the arrow in the top-right corner. From `sm` up it is a horizontal row.
 - **Checked:** `npm run lint` and `tsc --noEmit` pass. Clicking was tested in a headless browser (starts with row 1 open; clicking another moves the highlight; clicking the open one closes it) and desktop and mobile screenshots looked right.
@@ -157,7 +157,7 @@ Added in branch `feat/booking-page` (branched from `feat/opportunities-page`). D
 - **Design:** layout follows the written booking brief (intro column, form with two tabs, "What Happens Next?"), styled like the booking mockup. Fonts stay Playfair + Inter.
 - **Tab A, Book a Consultation:** name, email, phone, service, preferred date, preferred time, mode (online or in person), optional message.
 - **Tab B, Send an Enquiry (step 2):** name, email, phone, opportunity/service, message. No date or time.
-- **Dropdown:** `opportunities` from `lib/opportunities.ts`, `serviceNames` from `lib/site.ts`, and "Other".
+- **Dropdown:** `opportunities` from `lib/opportunities.ts`, the six services from `lib/service-details.ts` (value = slug, see section 16), and "Other". `serviceNames` in `lib/site.ts` is no longer used by the form.
 - **Preselection (step 2):** `/contact?opportunity=<slug>` selects that option and opens the enquiry tab. The visitor can still change it. With `cacheComponents` on, read `searchParams` inside `<Suspense>`.
 - **Date and time:** a preference in Lagos time, not a confirmed slot.
 - **Email (step 3):** Server Action with server-side validation and a spam honeypot. Proposed provider Resend, called with plain `fetch`. Without a verified domain it only delivers to the Resend account's own address. Show success only after the provider accepts the message, and prevent double submission.
@@ -196,3 +196,15 @@ Added in branch `feat/legal-pages`. At the owner's request the footer's "Service
   - No effective date on any policy, though the Privacy Policy says revisions will carry one.
   - Have someone qualified review all three, including against Nigeria's data protection law.
 
+## 16. Services page (`/services`)
+Added in branch `feat/services-page` (from `main`). Editorial and minimal on purpose: no hero image, no cards, no icons, no animation. The existing header and footer are untouched, apart from the active-link change below. Fonts and colours are the site's own.
+
+- **Content source:** the owner's Services brief and approved mockup. The wording in `lib/service-details.ts` was transcribed from that mockup and is treated as client-supplied. Do not add services, partnerships, guarantees, approvals or success rates.
+- **Layout:** compact two-column intro (eyebrow "Our services", H1, short paragraph, "Enquire About a Service" button to `/contact` with nothing preselected); six two-column sections in the owner's order, separated by thin lines (left: number, title, short description, "Enquire About This Service"; right: intro paragraph and "Our support includes" list); closing panel "Not Sure Which Service You Need?" with "Get in Touch" to `/contact`, plus the disclaimer. Mobile stacks each section.
+- **Files:** `app/services/page.tsx`; `components/ServicesIntro.tsx`, `ServiceDetails.tsx`, `ServicesClosing.tsx`; data in `lib/service-details.ts` (`serviceDetails`: `slug`, `title`, `summary`, `intro`, `includes`). Change wording there. This is NOT `lib/services.ts`, which feeds the five short homepage cards.
+- **Contract:** each section has `id` = its slug (anchor `/services#<slug>`). Each enquiry link is `/contact?service=<slug>`. `app/contact/page.tsx` reads `?service=` (then `?opportunity=`), checks it against `lib/enquiry-options.ts` and preselects it in the dropdown; unknown values are ignored and the visitor can change the selection. `searchParams` is read in a child inside `<Suspense>` so the rest of the page stays static (Cache Components).
+- **Header:** `components/Header.tsx` now uses `usePathname()` to mark the current link (`aria-current="page"`, gold underline on desktop, gold left bar on mobile). `/` matches only the homepage; other links also match sub-pages.
+- **Open questions for the owner:**
+  - The homepage lists five services (including "Profile Assessment & Consultation"), the new page six. Decide which list is right and align the homepage (mapping in section 11).
+  - Some mockup wording reads like an outcome promise: "help you secure admission", "end-to-end guidance", "Ongoing support until you receive an admission decision". Confirm it is acceptable, given the disclaimer.
+- **Checked:** lint, `tsc --noEmit`, browser checks (six sections, ids, links, active nav, preselect, no overflow at 1280/820/390). `npm run build` was not run (Google Fonts blocked in the sandbox).

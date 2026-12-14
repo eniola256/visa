@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import EnquiryForm from "@/components/EnquiryForm";
+import { pickEnquiryOption } from "@/lib/enquiry-options";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -21,7 +23,23 @@ const nextSteps = [
   { title: "Next Steps", detail: "Receive guidance on the appropriate pathway." },
 ];
 
-export default function ContactPage() {
+// Reading searchParams makes this part dynamic, so it lives in its own Suspense boundary and the
+// rest of the page stays static. ?service= (from /services) wins over ?opportunity=.
+async function EnquiryFormWithPreselect({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const params = await searchParams;
+  const defaultService = pickEnquiryOption(params.service) || pickEnquiryOption(params.opportunity);
+  return <EnquiryForm defaultService={defaultService} />;
+}
+
+export default function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   return (
     <main id="main" className="flex-1">
       <div className="mx-auto grid max-w-[1240px] gap-12 px-5 py-12 sm:px-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:px-14 lg:py-16">
@@ -71,7 +89,9 @@ export default function ContactPage() {
           <h2 id="form-title" className="font-display text-2xl text-ink">
             Book a Consultation
           </h2>
-          <EnquiryForm />
+          <Suspense fallback={<EnquiryForm />}>
+            <EnquiryFormWithPreselect searchParams={searchParams} />
+          </Suspense>
         </section>
       </div>
 
