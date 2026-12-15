@@ -17,7 +17,7 @@ export default function FaqAccordion() {
         return (
           <li
             key={f.id}
-            className={`relative rounded-2xl border px-4 py-4 shadow-sm transition-[background-color,box-shadow] duration-300 has-[button:focus-visible]:ring-2 has-[button:focus-visible]:ring-navy hover:shadow-md sm:px-6 ${
+            className={`reveal-item relative rounded-2xl border px-4 py-4 shadow-sm transition-[background-color,box-shadow] duration-300 has-[button:focus-visible]:ring-2 has-[button:focus-visible]:ring-navy hover:shadow-md sm:px-6 ${
               open ? "border-gold/20 bg-gradient-to-r from-gold/15 to-cream" : "border-line bg-white"
             }`}
           >

@@ -37,14 +37,14 @@ export default function Faq() {
             <div className="mt-6 flex max-w-sm flex-col gap-3">
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-navy px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-navy/90"
+                className="inline-flex items-center justify-center gap-2 btn rounded-lg bg-navy px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-navy/90"
               >
                 Book a Consultation
                 <ArrowIcon />
               </Link>
               <a
                 href={site.whatsappUrl}
-                className="inline-flex items-center justify-center rounded-lg border-2 border-navy px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-navy hover:bg-navy hover:text-white"
+                className="inline-flex items-center justify-center btn rounded-lg border-2 border-navy px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-navy hover:bg-navy hover:text-white"
               >
                 Chat with Us on WhatsApp
               </a>

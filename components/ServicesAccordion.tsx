@@ -54,7 +54,7 @@ export default function ServicesAccordion() {
         return (
           <li
             key={s.slug}
-            className={`group relative rounded-2xl border p-4 shadow-sm transition-[background-color,box-shadow] duration-300 has-[button:focus-visible]:ring-2 has-[button:focus-visible]:ring-navy hover:shadow-md sm:px-6 ${
+            className={`reveal-item group relative rounded-2xl border p-4 shadow-sm transition-[background-color,box-shadow] duration-300 has-[button:focus-visible]:ring-2 has-[button:focus-visible]:ring-navy hover:shadow-md sm:px-6 ${
               open
                 ? "border-gold/20 bg-gradient-to-r from-gold/15 to-cream"
                 : "border-line bg-white"
@@ -122,7 +122,7 @@ export default function ServicesAccordion() {
                         </ul>
                         <Link
                           href={s.href}
-                          className="ml-auto inline-flex items-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-navy/90"
+                          className="ml-auto inline-flex items-center gap-2 btn rounded-lg bg-navy px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-navy/90"
                         >
                           Learn more <span className="sr-only">about {s.title}</span>
                           <Arrow className="h-4 w-4" />

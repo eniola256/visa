@@ -31,7 +31,7 @@ export default function AboutIntro() {
               {whatWeDo.map((item, i) => (
                 <li
                   key={item.title}
-                  className="border-t border-line pt-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0 lg:first:border-l-0 lg:first:pl-0"
+                  className="reveal-item border-t border-line pt-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0 lg:first:border-l-0 lg:first:pl-0"
                 >
                   <span aria-hidden className="text-xs font-medium tabular-nums text-muted">
                     {String(i + 1).padStart(2, "0")}

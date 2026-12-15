@@ -34,7 +34,7 @@ export default function WhyTrust() {
             <div>
               <Link
                 href="/contact"
-                className="mt-8 inline-flex items-center gap-2 rounded-lg bg-navy px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-navy/90"
+                className="mt-8 inline-flex items-center gap-2 btn rounded-lg bg-navy px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-navy/90"
               >
                 Book a Consultation
                 <ArrowIcon />
@@ -45,7 +45,7 @@ export default function WhyTrust() {
           <div>
             <ol className="grid gap-x-12 sm:grid-cols-2">
               {trustPoints.map((p, i) => (
-                <li key={p.title} className="border-t border-line py-7 lg:py-8">
+                <li key={p.title} className="reveal-item border-t border-line py-7 lg:py-8">
                   <span aria-hidden className="text-sm font-medium tabular-nums text-gold-text">
                     {String(i + 1).padStart(2, "0")}
                   </span>

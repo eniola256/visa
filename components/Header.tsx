@@ -7,7 +7,7 @@ import { useState } from "react";
 import { navLinks } from "@/lib/site";
 
 const cta =
-  "rounded-lg bg-navy px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-navy/90";
+  "btn rounded-lg bg-navy px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-navy/90";
 
 export default function Header() {
   const [open, setOpen] = useState(false);

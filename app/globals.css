@@ -24,3 +24,46 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans), system-ui, sans-serif;
 }
+
+/* ---------- Motion (subtle, and off for visitors who ask for reduced motion) ----------
+   .reveal / .reveal-item: fade up a little as the element scrolls into view. Pure CSS scroll-driven
+   animation (no JavaScript). Browsers without support simply show everything at once, so content is
+   never hidden. .hero-in: one-time staggered entrance on page load (--d sets the delay).
+   .btn: small lift on hover, arrow icon nudges right. See README section 21. */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in {
+    animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal,
+    .reveal-item {
+      animation: fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+
+  .btn {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px -8px rgba(20, 45, 78, 0.4);
+  }
+  .btn:active {
+    transform: translateY(0);
+  }
+  .btn svg {
+    transition: transform 0.2s ease;
+  }
+  .btn:hover svg {
+    transform: translateX(3px);
+  }
+}
