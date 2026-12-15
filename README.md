@@ -233,4 +233,5 @@ The owner asked for a white (#fff) background on all pages. Done in one place: `
 
 ## 20. Small fixes log
 - **Services accordion arrow (homepage):** the round arrow on each row did not respond to clicks on mobile (it sat above the row's full-size click area). It now has `pointer-events-none`, so clicking it toggles the row like the rest of the row.
+- **Header logo:** the header now shows the logo mark at the left, with "ILYFE" (Playfair) on top and "Global Consults Ltd" (small caps) beneath it, in one stacked block, on all screen sizes. The mark is `public/logo-gold.png`: the client's logo recoloured to our gold (`#c8962e`) with the navy background removed. It was made from the supplied 140x124 pixel image, enlarged 4x, so it is soft if shown large. Replace it with a proper vector (SVG) or a high-resolution file from the owner and keep the same file name (or update `components/Header.tsx`). The old decorative gold line next to the header text was removed. The footer is unchanged.
 
