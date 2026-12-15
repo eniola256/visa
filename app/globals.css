@@ -10,7 +10,7 @@
   --color-gold-text: #8a6410;   /* gold text on cream/white (contrast 4.96 / 5.37) */
   --color-gold-display: #ad7f1c; /* large headline accent on cream, contrast 3.33 (AA for large text) */
   --color-gold-light: #e3b04b;  /* gold text on navy (contrast 6.98) */
-  --color-cream: #faf5f0;
+  --color-cream: #ffffff;       /* page background. Name kept from the old cream; now white (#fff) site-wide */
   --color-ink: #172033;         /* body text */
   --color-muted: #647084;       /* secondary text (4.62 on cream, AA for normal text) */
   --color-line: #e9e2da;

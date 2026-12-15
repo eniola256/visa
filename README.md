@@ -35,7 +35,7 @@ Intermediate developer (HTML, CSS, JS, React, Vite, Node, Express, MongoDB, Post
 |---|---|
 | Navy | #142D4E |
 | Gold | #C8962E |
-| Warm cream | #FAF5F0 |
+| Page background (token still named `cream`) | #FFFFFF (was #FAF5F0 cream; changed at the owner's request, all pages) |
 | White | #FFFFFF |
 | Dark text | #172033 |
 | Muted text | #647084 |
@@ -227,4 +227,7 @@ Added in branch `feat/faq-section` (from `main`). Replaces the empty `<section i
 - **Answers are ours, not the mockup's.** Only the questions come from the mockup. The mockup's fee answer ("affordable") was replaced with "contact us for the current fee" because no price is on file. The guarantee answer reuses the required disclaimer. The legitimacy answer cites RC 9589900, the office address and hours.
 - **To confirm with the owner:** the consultation fee (or whether to publish one); whether the legitimacy answer should link to the CAC public search (needs the exact URL); the documents answer is deliberately generic; more questions can be added to `lib/faq.ts`.
 - **Checked:** lint, browser checks at 1280 and 390 (open and close behaviour, no overflow, no console errors). `tsc` and `npm run build` not run.
+
+## 19. Background colour is white
+The owner asked for a white (#fff) background on all pages. Done in one place: `--color-cream` in `app/globals.css` is now `#ffffff`. The token keeps its old name so no component had to change, and everything using `bg-cream` (page body, header, hero, sections, the open accordion tint's end colour, the Opportunities hero fade) follows it. The footer is navy and unchanged. Cards that were `bg-white` on the cream page now sit on white and are separated by their borders and shadows only. If a true separate "white" token is wanted later, rename the token.
 

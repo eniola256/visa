@@ -3,7 +3,7 @@ import ArrowIcon from "@/components/ArrowIcon";
 import { trustPoints } from "@/lib/why-trust";
 import { disclaimer, site } from "@/lib/site";
 
-// Homepage "Why trust us". Light section on the page background (bg-white) like the rest of the site. Editorial: numbered points
+// Homepage "Why trust us". Light section on the page background (white) like the rest of the site. Editorial: numbered points
 // separated by thin lines, no cards, no icons, no imagery. Content lives in lib/why-trust.ts.
 export default function WhyTrust() {
   return (
