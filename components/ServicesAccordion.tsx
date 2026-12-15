@@ -133,10 +133,10 @@ export default function ServicesAccordion() {
                 </div>
               </div>
 
-              {/* Decorative: the arrow turns to point down when the row is open. */}
+              {/* Decorative: the arrow turns to point down when the row is open. pointer-events-none so a click on it reaches the button's full-row overlay. */}
               <span
                 aria-hidden
-                className={`flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-300 max-sm:absolute max-sm:right-4 max-sm:top-4 ${
+                className={`pointer-events-none flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-300 max-sm:absolute max-sm:right-4 max-sm:top-4 ${
                   open
                     ? "bg-gold text-navy"
                     : "bg-ink/5 text-ink group-hover:bg-navy group-hover:text-white"

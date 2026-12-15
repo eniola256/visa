@@ -231,3 +231,6 @@ Added in branch `feat/faq-section` (from `main`). Replaces the empty `<section i
 ## 19. Background colour is white
 The owner asked for a white (#fff) background on all pages. Done in one place: `--color-cream` in `app/globals.css` is now `#ffffff`. The token keeps its old name so no component had to change, and everything using `bg-cream` (page body, header, hero, sections, the open accordion tint's end colour, the Opportunities hero fade) follows it. The footer is navy and unchanged. Cards that were `bg-white` on the cream page now sit on white and are separated by their borders and shadows only. If a true separate "white" token is wanted later, rename the token.
 
+## 20. Small fixes log
+- **Services accordion arrow (homepage):** the round arrow on each row did not respond to clicks on mobile (it sat above the row's full-size click area). It now has `pointer-events-none`, so clicking it toggles the row like the rest of the row.
+
