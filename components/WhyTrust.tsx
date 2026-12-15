@@ -3,11 +3,11 @@ import ArrowIcon from "@/components/ArrowIcon";
 import { trustPoints } from "@/lib/why-trust";
 import { disclaimer, site } from "@/lib/site";
 
-// Homepage "Why trust us". Light section on the page background (bg-cream) like the rest of the site. Editorial: numbered points
+// Homepage "Why trust us". Light section on the page background (bg-white) like the rest of the site. Editorial: numbered points
 // separated by thin lines, no cards, no icons, no imagery. Content lives in lib/why-trust.ts.
 export default function WhyTrust() {
   return (
-    <section id="why-trust" aria-labelledby="why-trust-title" className="scroll-mt-24 bg-cream text-ink">
+    <section id="why-trust" aria-labelledby="why-trust-title" className="scroll-mt-24 bg-white text-ink">
       <div className="mx-auto max-w-[1240px] px-5 py-16 sm:px-10 lg:px-14 lg:py-24">
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
