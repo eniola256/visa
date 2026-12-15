@@ -208,3 +208,14 @@ Added in branch `feat/services-page` (from `main`). Editorial and minimal on pur
   - The homepage lists five services (including "Profile Assessment & Consultation"), the new page six. Decide which list is right and align the homepage (mapping in section 11).
   - Some mockup wording reads like an outcome promise: "help you secure admission", "end-to-end guidance", "Ongoing support until you receive an admission decision". Confirm it is acceptable, given the disclaimer.
 - **Checked:** lint, `tsc --noEmit`, browser checks (six sections, ids, links, active nav, preselect, no overflow at 1280/820/390). `npm run build` was not run (Google Fonts blocked in the sandbox).
+
+## 17. Homepage "Why trust us" section
+Added in branch `feat/why-trust` (from `main`). A DRAFT design, requested after the client sent a "Why Trust Our Service" flyer. The flyer's look (black and gold, icons, badges, photo collage) is deliberately NOT used. It follows the site's own system: a navy band between cream sections, a sticky left column (eyebrow, H2, RC badge, "Book a Consultation"), and six numbered points on the right separated by thin lines. No cards, icons or images.
+
+- **Files:** `components/WhyTrust.tsx`, content in `lib/why-trust.ts`, placed after `<Services />` in `app/page.tsx`. Change wording in the data file.
+- **Flyer claims left out until the owner can back them up:** "Proven success record" (needs real, permitted figures), "Registered and licensed" (we only know the CAC number, RC 9589900; confirm any licence before saying it), "Verified" job opportunities and employer/recruiter partnerships, "maximize your chances of success", "we deliver results". These conflict with the disclaimer ("cannot guarantee outcomes"). The flyer's eighth point, "Your trusted pathway to global opportunities", is the tagline and appears as the closing line.
+- **Wording to confirm:** point 3 (opportunities explained with what they require), point 4 ("checked before it goes in"), point 6 ("no hidden fees", already used in `TrustStrip`).
+- **Contact details:** the flyer shows `ilyfetravels@gmail.com`. The site uses `ilyfetravels@outlook.com` from `lib/site.ts`; owner to confirm which is correct.
+- **Overlap:** `TrustStrip` (under the hero) repeats some points (CAC registered, transparent process). Consider trimming one of them.
+- **Checked:** lint and screenshots at 1280 and 390 (no overflow). `tsc` and `npm run build` not run.
+
