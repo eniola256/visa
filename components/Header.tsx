@@ -1,5 +1,6 @@
 "use client"; // uses useState for the mobile menu
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -23,15 +24,25 @@ export default function Header() {
           href="/"
           onClick={close}
           aria-label="ILYFE Global Consults Ltd, home"
-          className="flex items-center gap-4"
+          className="flex items-center gap-3"
         >
-          <span className="font-display text-4xl leading-none tracking-tight text-ink">
-            ILYFE
+          {/* Gold, transparent-background version of the logo (public/logo-gold.png). Decorative: the link has the label. */}
+          <Image
+            src="/logo-gold.png"
+            alt=""
+            width={510}
+            height={476}
+            priority
+            className="h-11 w-auto sm:h-14"
+          />
+          <span className="flex flex-col">
+            <span className="font-display text-3xl leading-none tracking-tight text-ink sm:text-4xl">
+              ILYFE
+            </span>
+            <span className="mt-1 text-[9px] font-medium uppercase tracking-[0.2em] text-ink sm:text-[11px]">
+              Global Consults Ltd
+            </span>
           </span>
-          <span className="hidden text-[11px] font-medium uppercase tracking-[0.2em] text-ink sm:block">
-            Global Consults Ltd
-          </span>
-          <span aria-hidden className="hidden h-px w-14 bg-gold 2xl:block" />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-7 xl:flex">
