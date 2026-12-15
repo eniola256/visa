@@ -19,7 +19,7 @@ export default function AboutValues() {
             {coreValues.map((v, i) => (
               <li
                 key={v.title}
-                className="border-t border-line pt-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0 lg:nth-[3n+1]:border-l-0 lg:nth-[3n+1]:pl-0"
+                className="reveal-item border-t border-line pt-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0 lg:nth-[3n+1]:border-l-0 lg:nth-[3n+1]:pl-0"
               >
                 <span aria-hidden className="text-xs font-medium tabular-nums text-muted">
                   {String(i + 1).padStart(2, "0")}

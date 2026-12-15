@@ -44,7 +44,7 @@ export default function OpportunitiesProcess() {
 
           <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
             {opportunitySteps.map((s, i) => (
-              <li key={s.title} className="relative text-center">
+              <li key={s.title} className="reveal-item relative text-center">
                 <span
                   aria-hidden
                   className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white text-gold-text shadow-sm"

@@ -14,7 +14,7 @@ export default function ServiceDetails() {
               key={s.slug}
               id={s.slug}
               aria-labelledby={`${s.slug}-title`}
-              className="scroll-mt-24 border-t border-line py-10 last:border-b lg:py-12"
+              className="reveal-item scroll-mt-24 border-t border-line py-10 last:border-b lg:py-12"
             >
               <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-0">
                 <div className="flex gap-5 lg:gap-8 lg:pr-12">

@@ -47,7 +47,7 @@ export default function OpportunitiesCta() {
                   href={site.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg border-2 border-white px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-white hover:text-navy"
+                  className="inline-flex items-center gap-2 btn rounded-lg border-2 border-white px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-white hover:text-navy"
                 >
                   Chat on WhatsApp
                   <span className="sr-only">(opens in a new tab)</span>

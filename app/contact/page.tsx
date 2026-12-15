@@ -75,7 +75,7 @@ export default function ContactPage({
             </p>
             <a
               href={site.whatsappUrl}
-              className="mt-4 inline-block rounded-lg border-2 border-navy px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-navy hover:bg-navy hover:text-white"
+              className="btn mt-4 inline-block btn rounded-lg border-2 border-navy px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-navy hover:bg-navy hover:text-white"
             >
               Chat on WhatsApp
             </a>

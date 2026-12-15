@@ -11,7 +11,7 @@ export default function OpportunityList() {
           {opportunities.map((o, i) => (
             <li
               key={o.slug}
-              className="rounded-2xl border border-line bg-white p-4 shadow-sm lg:p-5"
+              className="reveal-item rounded-2xl border border-line bg-white p-4 shadow-sm lg:p-5"
             >
               <div className="grid gap-4 lg:grid-cols-[11rem_minmax(0,0.95fr)_minmax(0,1.35fr)_auto] lg:items-center lg:gap-6">
                 <div className="relative aspect-[16/9] overflow-hidden rounded-xl lg:aspect-[2.3/1]">
@@ -48,7 +48,7 @@ export default function OpportunityList() {
                 {/* The contact page will read ?opportunity=<slug> to pre-select this opportunity. */}
                 <Link
                   href={`/contact?opportunity=${o.slug}`}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-navy px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-navy/90 lg:w-auto"
+                  className="inline-flex w-full items-center justify-center gap-2 btn rounded-lg bg-navy px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-navy/90 lg:w-auto"
                 >
                   Enquiry <span className="sr-only">about {o.title}</span>
                   <ArrowIcon />
