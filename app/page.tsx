@@ -1,3 +1,4 @@
+import Faq from "@/components/Faq";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
 import TrustStrip from "@/components/TrustStrip";
@@ -10,8 +11,7 @@ export default function Home() {
       <TrustStrip />
       <Services />
       <WhyTrust />
-      {/* FAQ goes here. Intentionally blank for now; the footer link points to it. */}
-      <section id="faq" className="scroll-mt-24" />
+      <Faq />
     </main>
   );
 }

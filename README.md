@@ -219,3 +219,12 @@ Added in branch `feat/why-trust` (from `main`). A DRAFT design, requested after 
 - **Overlap:** `TrustStrip` (under the hero) repeats some points (CAC registered, transparent process). Consider trimming one of them.
 - **Checked:** lint and screenshots at 1280 and 390 (no overflow). `tsc` and `npm run build` not run.
 
+## 18. Homepage FAQ section
+Added in branch `feat/faq-section` (from `main`). Replaces the empty `<section id="faq">` placeholder in `app/page.tsx`, so the footer "FAQ" link (`/#faq`) now lands on it. Homepage order: Hero, TrustStrip, Services, WhyTrust, FAQ.
+
+- **Design:** follows the client's FAQ mockup in our own system. Left column: eyebrow, H2 "Frequently Asked Questions.", intro, then "Still have a question?" with "Book a Consultation" (`/contact`) and "Chat with Us on WhatsApp" (`site.whatsappUrl`). Right column: five numbered rows. Same behaviour as the Services list: first row open, one open at a time, click the open row to close it, whole row clickable, open row gets the gold tint. On mobile the order is heading, questions, then the "Still have a question?" block.
+- **Files:** `components/Faq.tsx` (server, layout), `components/FaqAccordion.tsx` (`"use client"`, one `useState`), content in `lib/faq.ts` (`faqs`: `id`, `question`, `answer`). Change questions or answers there.
+- **Answers are ours, not the mockup's.** Only the questions come from the mockup. The mockup's fee answer ("affordable") was replaced with "contact us for the current fee" because no price is on file. The guarantee answer reuses the required disclaimer. The legitimacy answer cites RC 9589900, the office address and hours.
+- **To confirm with the owner:** the consultation fee (or whether to publish one); whether the legitimacy answer should link to the CAC public search (needs the exact URL); the documents answer is deliberately generic; more questions can be added to `lib/faq.ts`.
+- **Checked:** lint, browser checks at 1280 and 390 (open and close behaviour, no overflow, no console errors). `tsc` and `npm run build` not run.
+
