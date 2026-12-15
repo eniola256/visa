@@ -35,7 +35,7 @@ Intermediate developer (HTML, CSS, JS, React, Vite, Node, Express, MongoDB, Post
 |---|---|
 | Navy | #142D4E |
 | Gold | #C8962E |
-| Warm cream | #FAF5F0 |
+| Page background (token still named `cream`) | #FFFFFF (was #FAF5F0 cream; changed at the owner's request, all pages) |
 | White | #FFFFFF |
 | Dark text | #172033 |
 | Muted text | #647084 |
@@ -210,7 +210,7 @@ Added in branch `feat/services-page` (from `main`). Editorial and minimal on pur
 - **Checked:** lint, `tsc --noEmit`, browser checks (six sections, ids, links, active nav, preselect, no overflow at 1280/820/390). `npm run build` was not run (Google Fonts blocked in the sandbox).
 
 ## 17. Homepage "Why trust us" section
-Added in branch `feat/why-trust` (from `main`). A DRAFT design, requested after the client sent a "Why Trust Our Service" flyer. The flyer's look (black and gold, icons, badges, photo collage) is deliberately NOT used. It follows the site's own system: a navy band between cream sections, a sticky left column (eyebrow, H2, RC badge, "Book a Consultation"), and six numbered points on the right separated by thin lines. No cards, icons or images.
+Added in branch `feat/why-trust` (from `main`). A DRAFT design, requested after the client sent a "Why Trust Our Service" flyer. The flyer's look (black and gold, icons, badges, photo collage) is deliberately NOT used. It follows the site's own system: a light section on the page background (`bg-white`), a sticky left column (eyebrow, H2, RC badge, "Book a Consultation"), and six numbered points on the right separated by thin lines. No cards, icons or images.
 
 - **Files:** `components/WhyTrust.tsx`, content in `lib/why-trust.ts`, placed after `<Services />` in `app/page.tsx`. Change wording in the data file.
 - **Flyer claims left out until the owner can back them up:** "Proven success record" (needs real, permitted figures), "Registered and licensed" (we only know the CAC number, RC 9589900; confirm any licence before saying it), "Verified" job opportunities and employer/recruiter partnerships, "maximize your chances of success", "we deliver results". These conflict with the disclaimer ("cannot guarantee outcomes"). The flyer's eighth point, "Your trusted pathway to global opportunities", is the tagline and appears as the closing line.
@@ -218,4 +218,16 @@ Added in branch `feat/why-trust` (from `main`). A DRAFT design, requested after 
 - **Contact details:** the flyer shows `ilyfetravels@gmail.com`. The site uses `ilyfetravels@outlook.com` from `lib/site.ts`; owner to confirm which is correct.
 - **Overlap:** `TrustStrip` (under the hero) repeats some points (CAC registered, transparent process). Consider trimming one of them.
 - **Checked:** lint and screenshots at 1280 and 390 (no overflow). `tsc` and `npm run build` not run.
+
+## 18. Homepage FAQ section
+Added in branch `feat/faq-section` (from `main`). Replaces the empty `<section id="faq">` placeholder in `app/page.tsx`, so the footer "FAQ" link (`/#faq`) now lands on it. Homepage order: Hero, TrustStrip, Services, WhyTrust, FAQ.
+
+- **Design:** follows the client's FAQ mockup in our own system. Left column: eyebrow, H2 "Frequently Asked Questions.", intro, then "Still have a question?" with "Book a Consultation" (`/contact`) and "Chat with Us on WhatsApp" (`site.whatsappUrl`). Right column: five numbered rows. Same behaviour as the Services list: first row open, one open at a time, click the open row to close it, whole row clickable, open row gets the gold tint. On mobile the order is heading, questions, then the "Still have a question?" block.
+- **Files:** `components/Faq.tsx` (server, layout), `components/FaqAccordion.tsx` (`"use client"`, one `useState`), content in `lib/faq.ts` (`faqs`: `id`, `question`, `answer`). Change questions or answers there.
+- **Answers are ours, not the mockup's.** Only the questions come from the mockup. The mockup's fee answer ("affordable") was replaced with "contact us for the current fee" because no price is on file. The guarantee answer reuses the required disclaimer. The legitimacy answer cites RC 9589900, the office address and hours.
+- **To confirm with the owner:** the consultation fee (or whether to publish one); whether the legitimacy answer should link to the CAC public search (needs the exact URL); the documents answer is deliberately generic; more questions can be added to `lib/faq.ts`.
+- **Checked:** lint, browser checks at 1280 and 390 (open and close behaviour, no overflow, no console errors). `tsc` and `npm run build` not run.
+
+## 19. Background colour is white
+The owner asked for a white (#fff) background on all pages. Done in one place: `--color-cream` in `app/globals.css` is now `#ffffff`. The token keeps its old name so no component had to change, and everything using `bg-cream` (page body, header, hero, sections, the open accordion tint's end colour, the Opportunities hero fade) follows it. The footer is navy and unchanged. Cards that were `bg-white` on the cream page now sit on white and are separated by their borders and shadows only. If a true separate "white" token is wanted later, rename the token.
 
