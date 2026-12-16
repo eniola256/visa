@@ -10,7 +10,12 @@ export const site = {
   whatsappDisplay: "0812 508 9923",
   whatsappUrl: "https://wa.me/2348125089923",
   addressLines: ["2nd Floor, 52-54 Isaac John Street", "Ikeja GRA, Lagos"],
-  hours: "Mon to Fri, 9am to 5pm",
+  // Opening hours. hoursLines is for the footer (one line each); hours is the same on one line for text.
+  hoursLines: [
+    "Mon to Fri: 9:00AM to 6:00PM (WAT)",
+    "Sat to Sun: 12:00PM to 4:00PM (WAT)",
+  ],
+  hours: "Mon to Fri 9:00AM to 6:00PM (WAT), Sat to Sun 12:00PM to 4:00PM (WAT)",
   instagramUrl: "https://www.instagram.com/ilyfeglobal",
   // Update each January. A fixed value keeps the footer prerenderable (new Date() is not allowed there).
   copyrightYear: 2026,

@@ -48,7 +48,7 @@ Accessibility warning: gold #C8962E on cream is roughly 2.5:1 contrast (my estim
 - Email: ilyfetravels@outlook.com
 - WhatsApp: 0812 508 9923 (wa.me/2348125089923)
 - Address: 2nd Floor, 52-54 Isaac John Street, Ikeja GRA, Lagos
-- Hours: Mon to Fri, 9am to 5pm
+- Hours: Mon to Fri 9:00AM to 6:00PM (WAT), Sat to Sun 12:00PM to 4:00PM (WAT)
 - Instagram: https://www.instagram.com/ilyfeglobal. Facebook, LinkedIn and X have no real URLs yet, so leave them off.
 - Mockups contain placeholders to remove: +234 800 000 0000, info@ilyfeglobalconsults.com, "RC: Pending".
 - Keep the disclaimer: advisory and administrative support only, visa decisions are made by authorities, outcomes cannot be guaranteed.
@@ -242,4 +242,6 @@ Added in branch `feat/animations`. All of it is off for visitors who set "reduce
 - **Buttons:** `.btn` on navy and outlined buttons gives a 2px lift, a soft shadow, and the arrow icon nudges right on hover. Not applied to the disabled enquiry submit button. Add `btn` to new buttons.
 - **Already animated before this:** accordion open and close, row tint and shadow, nav link underline colour.
 - **Checked:** lint, browser checks (hero visible after load, reveal rows end fully visible after scrolling, hover lift, reduced-motion turns animations off, no overflow on the five pages). `npm run build` not run.
+- **RC number removed from the strip under the hero** (`components/TrustStrip.tsx`) at the client's request; that item is now "Visit our office / Ikeja GRA, Lagos". The RC number stays in the "Why trust us" section (left note and first point), the FAQ legitimacy answer and the footer. Ask the client if any of those should go too.
+- **Opening hours updated:** Mon to Fri 9:00AM to 6:00PM (WAT), Sat to Sun 12:00PM to 4:00PM (WAT). Set once in `lib/site.ts` (`hoursLines` for the footer, `hours` for one-line text in the contact page and booking form hint). The booking form's time field now allows 09:00 to 18:00; it cannot yet enforce the shorter weekend window (12:00 to 16:00) and the form does not yet block weekend dates in this version, which is part of the pending form work (section 13).
 

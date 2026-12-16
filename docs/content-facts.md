@@ -4,7 +4,7 @@
 - Name: ILYFE Global Consults Ltd
 - RC number: 9589900 (shown in header and footer of the live site)
 - Tagline / H1: Your Trusted Pathway to Global Opportunities
-- Hours: Mon to Fri, 9am to 5pm
+- Hours: Mon to Fri 9:00AM to 6:00PM (WAT), Sat to Sun 12:00PM to 4:00PM (WAT)
 - Address: 2nd Floor, 52-54 Isaac John Street, Ikeja GRA (Lagos)
 - Coverage: clients nationwide and worldwide, in person and online
 
