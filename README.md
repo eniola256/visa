@@ -85,9 +85,9 @@ Accessibility warning: gold #C8962E on cream is roughly 2.5:1 contrast (my estim
 - [x] /about page, built from the owner's editorial inspiration (see section 14)
 - [x] Pages: /services (see section 16)
 - [ ] `/contact` booking and enquiry page (see section 13)
-  - [x] Step 1: page layout and booking form. Nothing is sent yet; the submit button is disabled. **Do not deploy as a working form.**
-  - [ ] Step 2: tabs and `?opportunity=` preselection, stop past dates and weekends
-  - [ ] Step 3: email delivery
+  - [x] Step 1: page layout and booking form
+  - [x] Step 2 (partly): `?service=` / `?opportunity=` preselection (section 16); past dates and weekend/weekday hours are checked on submit (section 25). No tabs: one form only.
+  - [x] Step 3: email delivery built (section 25). **Needs `RESEND_API_KEY` and `ENQUIRY_FROM_EMAIL` set before it works; until then the form shows an error and sends nothing.**
 - [x] Privacy Policy, Terms & Conditions, Refund Policy pages (see section 14; Refund text incomplete)
 - [ ] FAQ content (blank `#faq` anchor on the homepage)
 - [ ] Deploy to Vercel, accessibility and performance checks
@@ -253,4 +253,17 @@ The five homepage Services rows now use photos supplied by the owner (`public/im
 
 ## 24. Opportunity photos
 The seven rows on `/opportunities` use owner-supplied photos (`public/images/opp-*.jpg`, in row order): handshake illustration, office meeting, "Scholarship" cap on dollar notes, "PAID" stamp with graduation cap and books, pregnant traveller with passport, Schengen visa with EU flag, landmarks on a globe. Notes for the owner: the work-permit illustration has the word "Emprego formal" (Portuguese) on the page; the scholarship, loan and landmark photos look like stock images, so confirm usage rights; thumbnails are wide crops so edges are cut (the word "Scholarship" is partly cut). To change one, keep the file name or edit `image` in `lib/opportunities.ts`. Delete `.next` and restart `npm run dev` after swapping images.
+
+## 25. Enquiry form sends email
+The form on `/contact` now submits for real. Enquiries are emailed to the business inbox, `ilyfetravels@outlook.com` (`site.email`; override with `ENQUIRY_TO_EMAIL`).
+
+- **Flow:** `components/EnquiryForm.tsx` (client component, `fetch`) posts JSON to `app/api/enquiry/route.ts`, which validates with `lib/enquiry.ts` and sends with `lib/send-enquiry-email.ts` (Resend, plain `fetch`, no package). The success message shows only if the server says the email was accepted. On any failure the visitor sees an error with WhatsApp and email as the fallback.
+- **Checks (server, `lib/enquiry.ts`):** name, email, phone, service must be one of `lib/enquiry-options.ts`, date must be today or later (Africa/Lagos), and the time must fall in that day's hours: Mon to Fri 9:00AM to 6:00PM, Sat to Sun 12:00PM to 4:00PM. If opening hours change, update `lib/site.ts` AND the `WEEKDAY`/`WEEKEND` constants in `lib/enquiry.ts`. A hidden honeypot field (`website`) drops most bots silently. Body size is capped at 10 KB. There is no rate limiting yet.
+- **Environment variables** (put in `.env.local` for local testing and in the hosting settings, for example Vercel; never commit them):
+  - `RESEND_API_KEY`: secret key from resend.com (free account).
+  - `ENQUIRY_FROM_EMAIL`: sender, for example `ILYFE Website <enquiries@yourdomain.com>`. The domain must be verified in Resend. For a quick test only, Resend allows `onboarding@resend.dev`, which can send only to the email address of the Resend account owner.
+  - `ENQUIRY_TO_EMAIL`: optional, defaults to `site.email`.
+- **Replying:** the email's Reply-To is the visitor's address, so the team answers by pressing Reply. Emails to an Outlook inbox may land in Junk until the sending domain has SPF/DKIM set up in Resend; tell the team to check Junk at first.
+- **Not done:** the visitor gets no confirmation email, nothing is stored (if Resend or the inbox is down the enquiry is lost, and the visitor is told), no rate limiting or CAPTCHA, and the form cannot block a time slot already taken. A calendar/booking tool would be needed for that.
+- **Tested here:** the API with empty, wrong, weekend-early, past-date, unknown-service, honeypot, wrong-content-type and unconfigured requests; the form in a browser (errors, focus, banner, success with the network mocked). **A real email was NOT sent** because there is no Resend key in this environment. Send a test enquiry after setting the variables.
 

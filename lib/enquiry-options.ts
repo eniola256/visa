@@ -15,3 +15,12 @@ export function pickEnquiryOption(raw: string | string[] | undefined): string {
   const value = Array.isArray(raw) ? raw[0] : raw;
   return value && enquiryOptionValues.includes(value) ? value : "";
 }
+
+// Human-readable name for a dropdown value (used in the email to the team).
+export function enquiryOptionLabel(value: string): string {
+  return (
+    opportunities.find((o) => o.slug === value)?.title ??
+    serviceDetails.find((s) => s.slug === value)?.title ??
+    (value === "other" ? "Other" : value)
+  );
+}
