@@ -63,7 +63,13 @@ export default function Footer() {
                 </span>
               ))}
             </li>
-            <li>{site.hours}</li>
+            <li>
+              {site.hoursLines.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </li>
             <li>
               <a className="hover:text-white" href={site.instagramUrl}>
                 Instagram @ilyfeglobal

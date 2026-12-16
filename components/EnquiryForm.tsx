@@ -93,11 +93,11 @@ export default function EnquiryForm({ defaultService = "" }: { defaultService?: 
             Preferred Time
             <Required />
           </label>
-          <input id="time" name="time" type="time" required min="09:00" max="17:00" aria-describedby="time-hint" className={field} />
+          <input id="time" name="time" type="time" required min="09:00" max="18:00" aria-describedby="time-hint" className={field} />
         </div>
 
         <p id="time-hint" className="-mt-3 text-xs text-muted sm:col-span-2">
-          {site.hours}, Lagos time. This is a request, not a confirmed booking.
+          Our hours: {site.hours}. This is a request, not a confirmed booking.
         </p>
 
         <fieldset className="sm:col-span-2">

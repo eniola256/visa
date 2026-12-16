@@ -27,9 +27,12 @@ export default function WhyTrust() {
               before you speak to us.
             </p>
             <p className="mt-6 inline-block border-l-2 border-gold pl-4 text-sm text-muted">
-              <span className="font-semibold text-navy">CAC registered</span>
-              <br />
-              RC {site.rc}
+              <span className="font-semibold text-navy">Visit our office</span>
+              {site.addressLines.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
             </p>
             <div>
               <Link
