@@ -1,6 +1,6 @@
 // Data for the five services. Used by the homepage Services section now and
 // by the /services page later. Source of truth for wording: docs/content-facts.md.
-// Card images are TEMPORARY crops from the approved mockup. Replace with original photos.
+// Card images: photos supplied by the owner (US visa, Italy jobs, Canada study, travel documents, assessment form).
 
 export type Service = {
   slug: string;
