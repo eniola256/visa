@@ -135,10 +135,10 @@ Added in branch `feat/opportunities-page` (branched from `feat/services-section`
   - `components/OpportunitiesHero.tsx`: breadcrumb, eyebrow, H1 "Opportunities Beyond Borders.", intro, photo that fades into the cream background.
   - `components/OpportunityList.tsx`: the seven rows (image, number badge, title, italic subtitle, description, "Enquiry" button).
   - `components/OpportunitiesProcess.tsx`: "From Enquiry to Opportunity" with four icon steps.
-  - `components/OpportunitiesCta.tsx`: "Not sure which opportunity is right for you?" banner with Book a consultation (to `/contact`) and Chat on WhatsApp (`site.whatsappUrl`), plus the disclaimer.
+  - The closing "Not sure which opportunity is right for you?" banner (with its aeroplane photo) and the page-level disclaimer were removed at the client's request. The disclaimer still appears in the footer on every page.
   - `components/ArrowIcon.tsx`: shared decorative arrow for buttons.
   - `lib/opportunities.ts`: the data (`opportunities` and `opportunitySteps`). Change wording, order or add or remove rows there only. This is the "one data file" decision from section 4.
-  - `lib/site.ts`: added `disclaimer` (the wording required by section 6), shown under the CTA banner.
+  - `lib/site.ts`: added `disclaimer` (the wording required by section 6), shown in the footer.
 - **Styling:** existing tokens and fonts only. Playfair for headings, Inter for body, `text-navy` headings, `text-gold-text` for gold text, `bg-gold/15` for the number badges and the "How it works" panel (same warm tint as the open Services row), navy buttons identical to the Hero CTA. The mockup used a bold sans for row titles; we kept Playfair for consistency with the rest of the site.
 - **Enquiry buttons:** link to `/contact?opportunity=<slug>`. The contact page and email form do not exist yet. When built, the form should read the `opportunity` search param (in Next.js 16, `searchParams` is a Promise) and pre-select that opportunity. Slugs are in `lib/opportunities.ts`.
 - **Responsive:** from `lg` each row is one line (image, title, description with a left divider, button). Below `lg` rows stack and the button goes full width. The hero photo moves under the text on small screens.
@@ -244,4 +244,10 @@ Added in branch `feat/animations`. All of it is off for visitors who set "reduce
 - **Checked:** lint, browser checks (hero visible after load, reveal rows end fully visible after scrolling, hover lift, reduced-motion turns animations off, no overflow on the five pages). `npm run build` not run.
 - **RC number removed from the strip under the hero** (`components/TrustStrip.tsx`) at the client's request; that item is now "Visit our office / Ikeja GRA, Lagos". The RC number stays in the "Why trust us" section (left note and first point), the FAQ legitimacy answer and the footer. Ask the client if any of those should go too.
 - **Opening hours updated:** Mon to Fri 9:00AM to 6:00PM (WAT), Sat to Sun 12:00PM to 4:00PM (WAT). Set once in `lib/site.ts` (`hoursLines` for the footer, `hours` for one-line text in the contact page and booking form hint). The booking form's time field now allows 09:00 to 18:00; it cannot yet enforce the shorter weekend window (12:00 to 16:00) and the form does not yet block weekend dates in this version, which is part of the pending form work (section 13).
+
+## 22. Homepage service photos
+The five homepage Services rows now use photos supplied by the owner (`public/images/service-*.jpg`, converted from the supplied PNGs): immigration-visa = US visa and flag, international-employment = Italian flag and "Job Opportunity" newspaper, study-abroad = graduation cap with Canadian flag, travel-documentation = passport and documents wallet, profile-assessment = form on a clipboard. The thumbnails are wide crops, so the edges of tall images are cut. Flags in the photos imply specific destinations (US, Italy, Canada), so confirm the client is happy with that, and that they have the right to use the images (they look like stock photos). If you replace a photo, keep the file name or change `image` in `lib/services.ts`. Restart `npm run dev` after swapping images, because Next caches the resized versions.
+
+## 23. Opportunities hero photo
+`public/images/opp-hero.jpg` is now the owner-supplied photo of a hand holding a passport and boarding pass in an airport. It replaces the earlier mockup crop (used on `/opportunities` only). The Services page (`/services`) has no hero image by design (see section 16). The passport in this photo is a US passport; confirm the client is happy with that and has the right to use the image.
 

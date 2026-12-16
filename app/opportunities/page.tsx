@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import OpportunitiesCta from "@/components/OpportunitiesCta";
 import OpportunitiesHero from "@/components/OpportunitiesHero";
 import OpportunitiesProcess from "@/components/OpportunitiesProcess";
 import OpportunityList from "@/components/OpportunityList";
@@ -16,7 +15,6 @@ export default function OpportunitiesPage() {
       <OpportunitiesHero />
       <OpportunityList />
       <OpportunitiesProcess />
-      <OpportunitiesCta />
     </main>
   );
 }
