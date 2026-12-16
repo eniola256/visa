@@ -251,3 +251,6 @@ The five homepage Services rows now use photos supplied by the owner (`public/im
 ## 23. Opportunities hero photo
 `public/images/opp-hero.jpg` is now the owner-supplied photo of a hand holding a passport and boarding pass in an airport. It replaces the earlier mockup crop (used on `/opportunities` only). The Services page (`/services`) has no hero image by design (see section 16). The passport in this photo is a US passport; confirm the client is happy with that and has the right to use the image.
 
+## 24. Opportunity photos
+The seven rows on `/opportunities` use owner-supplied photos (`public/images/opp-*.jpg`, in row order): handshake illustration, office meeting, "Scholarship" cap on dollar notes, "PAID" stamp with graduation cap and books, pregnant traveller with passport, Schengen visa with EU flag, landmarks on a globe. Notes for the owner: the work-permit illustration has the word "Emprego formal" (Portuguese) on the page; the scholarship, loan and landmark photos look like stock images, so confirm usage rights; thumbnails are wide crops so edges are cut (the word "Scholarship" is partly cut). To change one, keep the file name or edit `image` in `lib/opportunities.ts`. Delete `.next` and restart `npm run dev` after swapping images.
+
