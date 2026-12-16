@@ -135,10 +135,10 @@ Added in branch `feat/opportunities-page` (branched from `feat/services-section`
   - `components/OpportunitiesHero.tsx`: breadcrumb, eyebrow, H1 "Opportunities Beyond Borders.", intro, photo that fades into the cream background.
   - `components/OpportunityList.tsx`: the seven rows (image, number badge, title, italic subtitle, description, "Enquiry" button).
   - `components/OpportunitiesProcess.tsx`: "From Enquiry to Opportunity" with four icon steps.
-  - `components/OpportunitiesDisclaimer.tsx`: just the disclaimer. The navy "Not sure which opportunity is right for you?" banner (with its aeroplane photo) was removed at the client's request.
+  - The closing "Not sure which opportunity is right for you?" banner (with its aeroplane photo) and the page-level disclaimer were removed at the client's request. The disclaimer still appears in the footer on every page.
   - `components/ArrowIcon.tsx`: shared decorative arrow for buttons.
   - `lib/opportunities.ts`: the data (`opportunities` and `opportunitySteps`). Change wording, order or add or remove rows there only. This is the "one data file" decision from section 4.
-  - `lib/site.ts`: added `disclaimer` (the wording required by section 6), shown at the bottom of `/opportunities`.
+  - `lib/site.ts`: added `disclaimer` (the wording required by section 6), shown in the footer.
 - **Styling:** existing tokens and fonts only. Playfair for headings, Inter for body, `text-navy` headings, `text-gold-text` for gold text, `bg-gold/15` for the number badges and the "How it works" panel (same warm tint as the open Services row), navy buttons identical to the Hero CTA. The mockup used a bold sans for row titles; we kept Playfair for consistency with the rest of the site.
 - **Enquiry buttons:** link to `/contact?opportunity=<slug>`. The contact page and email form do not exist yet. When built, the form should read the `opportunity` search param (in Next.js 16, `searchParams` is a Promise) and pre-select that opportunity. Slugs are in `lib/opportunities.ts`.
 - **Responsive:** from `lg` each row is one line (image, title, description with a left divider, button). Below `lg` rows stack and the button goes full width. The hero photo moves under the text on small screens.
