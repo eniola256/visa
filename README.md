@@ -248,3 +248,6 @@ Added in branch `feat/animations`. All of it is off for visitors who set "reduce
 ## 22. Homepage service photos
 The five homepage Services rows now use photos supplied by the owner (`public/images/service-*.jpg`, converted from the supplied PNGs): immigration-visa = US visa and flag, international-employment = Italian flag and "Job Opportunity" newspaper, study-abroad = graduation cap with Canadian flag, travel-documentation = passport and documents wallet, profile-assessment = form on a clipboard. The thumbnails are wide crops, so the edges of tall images are cut. Flags in the photos imply specific destinations (US, Italy, Canada), so confirm the client is happy with that, and that they have the right to use the images (they look like stock photos). If you replace a photo, keep the file name or change `image` in `lib/services.ts`. Restart `npm run dev` after swapping images, because Next caches the resized versions.
 
+## 23. Opportunities hero photo
+`public/images/opp-hero.jpg` is now the owner-supplied photo of a hand holding a passport and boarding pass in an airport. It replaces the earlier mockup crop (used on `/opportunities` only). The Services page (`/services`) has no hero image by design (see section 16). The passport in this photo is a US passport; confirm the client is happy with that and has the right to use the image.
+
