@@ -1,8 +1,6 @@
-import { site } from "@/lib/site";
-
 // Only claims the business can stand behind.
 const trustPoints = [
-  { title: "CAC registered", detail: `RC: ${site.rc}` },
+  { title: "Visit our office", detail: "Ikeja GRA, Lagos" },
   { title: "Transparent process", detail: "Clear steps, no hidden fees" },
   { title: "Expert guidance", detail: "From application to next steps" },
   { title: "Ongoing support", detail: "We stay with you through the journey" },
