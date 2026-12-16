@@ -25,29 +25,54 @@ body {
   font-family: var(--font-sans), system-ui, sans-serif;
 }
 
-/* ---------- Motion (subtle, and off for visitors who ask for reduced motion) ----------
-   .reveal / .reveal-item: fade up a little as the element scrolls into view. Pure CSS scroll-driven
-   animation (no JavaScript). Browsers without support simply show everything at once, so content is
-   never hidden. .hero-in: one-time staggered entrance on page load (--d sets the delay).
-   .btn: small lift on hover, arrow icon nudges right. See README section 21. */
+/* ---------- Motion (smooth, and off for visitors who ask for reduced motion) ----------
+   Scroll reveal: components/ScrollReveal.tsx marks blocks with data-sr and toggles .sr-in as they enter
+   and leave the screen. Blocks fade and rise in (about 0.9s, staggered) and fade out when they leave, so
+   the effect replays when scrolling back. Content is only hidden after JavaScript has started, so
+   nothing is lost without it. .hero-in: staggered entrance of the homepage hero on load (--d = delay).
+   main fades in on every page load or page change. .btn: lift on hover. See README section 21. */
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(18px); }
+  from { opacity: 0; transform: translateY(24px); }
   to { opacity: 1; transform: none; }
+}
+@keyframes page-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  main {
+    animation: page-in 0.7s ease-out both;
+  }
+
   .hero-in {
-    animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: fade-up 1s cubic-bezier(0.22, 1, 0.36, 1) both;
     animation-delay: var(--d, 0ms);
   }
 
-  @supports (animation-timeline: view()) {
-    .reveal,
-    .reveal-item {
-      animation: fade-up linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 45%;
-    }
+  /* Hidden state, only once JS is running. Fade-out is quicker than fade-in. The hover transitions
+     that some of these blocks already had are listed again here so they keep working. */
+  html.sr-ready [data-sr] {
+    opacity: 0;
+    translate: 0 28px;
+    transition:
+      opacity 0.45s ease,
+      translate 0.45s ease,
+      background-color 0.3s ease,
+      box-shadow 0.3s ease,
+      border-color 0.3s ease,
+      color 0.3s ease;
+  }
+  html.sr-ready [data-sr].sr-in {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--sr-delay, 0ms),
+      translate 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--sr-delay, 0ms),
+      background-color 0.3s ease,
+      box-shadow 0.3s ease,
+      border-color 0.3s ease,
+      color 0.3s ease;
   }
 
   .btn {
