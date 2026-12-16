@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import ScrollReveal from "@/components/ScrollReveal";
 import "./globals.css";
 
 // Two fonts only: a serif for headings, a clean sans for everything else.
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         {children}
         <Footer />
+        <ScrollReveal />
       </body>
     </html>
   );
