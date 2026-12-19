@@ -49,7 +49,7 @@ Accessibility warning: gold #C8962E on cream is roughly 2.5:1 contrast (my estim
 - WhatsApp: 0812 508 9923 (wa.me/2348125089923)
 - Address: 2nd Floor, 52-54 Isaac John Street, Ikeja GRA, Lagos
 - Hours: Mon to Fri 9:00AM to 6:00PM (WAT), Sat to Sun 12:00PM to 4:00PM (WAT)
-- Instagram: https://www.instagram.com/ilyfeglobal. Facebook, LinkedIn and X have no real URLs yet, so leave them off.
+- TikTok: https://www.tiktok.com/@ilyfeglobalconsults.com and WhatsApp (`site.whatsappUrl`) are shown as icons in the footer under the company name. Instagram was removed at the client's request. Facebook, LinkedIn and X have no real URLs yet, so leave them off.
 - Mockups contain placeholders to remove: +234 800 000 0000, info@ilyfeglobalconsults.com, "RC: Pending".
 - Keep the disclaimer: advisory and administrative support only, visa decisions are made by authorities, outcomes cannot be guaranteed.
 - Need real Privacy and Terms pages (review against Nigeria's data protection law before launch).
