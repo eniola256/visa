@@ -16,7 +16,7 @@ export const site = {
     "Sat to Sun: 12:00PM to 4:00PM (WAT)",
   ],
   hours: "Mon to Fri 9:00AM to 6:00PM (WAT), Sat to Sun 12:00PM to 4:00PM (WAT)",
-  instagramUrl: "https://www.instagram.com/ilyfeglobal",
+  tiktokUrl: "https://www.tiktok.com/@ilyfeglobalconsults.com?_r=1&_t=ZS-9CHTFWIaKdI",
   // Update each January. A fixed value keeps the footer prerenderable (new Date() is not allowed there).
   copyrightYear: 2026,
 } as const;

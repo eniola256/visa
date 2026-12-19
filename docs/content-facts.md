@@ -11,7 +11,7 @@
 ## Contact (real)
 - Email: ilyfetravels@outlook.com
 - WhatsApp: 0812 508 9923 (wa.me/2348125089923)
-- Instagram: https://www.instagram.com/ilyfeglobal
+- TikTok: https://www.tiktok.com/@ilyfeglobalconsults.com (Instagram was removed at the client's request)
 - Facebook, LinkedIn, X: links are "#" (no real URLs yet)
 
 ## Services (5)
@@ -44,5 +44,5 @@ Transparency, Professionalism, Accountability
 - Mockup trust strip says "RC: Pending". Real site says RC 9589900.
 - Mockup names the CEO "Mr. Tope Adeyemi". The old site gives no name, and the photo is of a woman. The name and the photo cannot both be right.
 - Mockup footer services and nav (Destinations, Resources) do not match the 5 real services or the pages.
-- Old site has no Privacy/Terms pages, no testimonials, no real social URLs apart from Instagram.
+- Old site has no Privacy/Terms pages, no testimonials, no real social URLs apart from TikTok and WhatsApp.
 - Old site email goes through mailto/WhatsApp (the visitor must press send); the new requirement is real email delivery.
