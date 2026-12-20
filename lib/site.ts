@@ -2,6 +2,8 @@
 // Source: docs/content-facts.md (taken from the old site).
 
 export const site = {
+  // The live address. Used for canonical links, the sitemap, share previews and structured data.
+  url: "https://ilyfeglobalconsults.com",
   name: "ILYFE Global Consults Ltd",
   shortName: "ILYFE Global Consults",
   rc: "9589900",

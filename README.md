@@ -263,3 +263,14 @@ Section 21's pure-CSS scroll effect tied the fade to scroll position, so it fini
 - **Next 16 note:** with Cache Components, earlier pages stay in the page hidden after you navigate (`display: none`), so duplicate ids and elements across pages in the DOM are normal. The component rescans on every route change.
 - **Checked:** the fade ramps smoothly (opacity sampled over time), fades out when scrolled away, works after client-side navigation both ways, nothing stuck hidden on any of six pages after a full scroll, no overflow, reduced motion turns it off. `npm run build` not run.
 
+## 27. SEO basics
+Added in branch `feat/seo-basics`. The live address is `site.url` in `lib/site.ts` (`https://ilyfeglobalconsults.com`). Change it there if the domain changes.
+- **Sitemap:** `app/sitemap.ts` lists the eight public pages, served at `/sitemap.xml`. Add new pages to its `paths` list.
+- **Robots:** `app/robots.ts` allows everything except `/api/` and points to the sitemap (`/robots.txt`).
+- **Canonical links:** `app/layout.tsx` sets `metadataBase` and `alternates.canonical: "./"`, so every page gets its own canonical URL on the real domain.
+- **Titles and descriptions:** each page already sets its own in its `metadata` export; Open Graph and Twitter titles and descriptions follow them. A new page must export its own `metadata` (title and description), or it inherits the homepage text.
+- **Share image:** `public/og.png` (1200x630: gold logo, "ILYFE Global Consults Ltd", tagline on navy) is used for link previews on WhatsApp, X, Facebook and LinkedIn. Replace it with a designed image when the client has one.
+- **Business details for Google:** a `ProfessionalService` schema.org block (JSON-LD) in the layout, built only from `lib/site.ts`: name, address, phone, email, logo, opening hours, TikTok. No ratings, reviews or award claims, which Google penalises if untrue. Keep the hours in step with `site.hours`.
+- **Not done / to do by the client:** submit `https://ilyfeglobalconsults.com/sitemap.xml` in Google Search Console (Sitemaps); create and verify a Google Business Profile for the Ikeja office (the biggest lever for "visa consultant Lagos" searches); get links from real sources (social profiles, directories, partners); make sure `www.` redirects to the main address on the host; add real content over time (FAQ answers, opportunity pages, blog posts) because search ranking depends mostly on useful content and trust. Nobody can promise a ranking.
+- **Checked here:** `/robots.txt`, `/sitemap.xml`, canonical per page, per-page Open Graph titles, absolute share image URL, valid JSON-LD. Not checked: Google's Rich Results Test (run it on the live site) and `npm run build`.
+
