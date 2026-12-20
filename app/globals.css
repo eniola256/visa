@@ -26,7 +26,7 @@ body {
 }
 
 /* ---------- Motion (smooth, and off for visitors who ask for reduced motion) ----------
-   Scroll reveal: components/ScrollReveal.tsx marks blocks with data-sr and toggles .sr-in as they enter
+   Scroll reveal: components/ScrollReveal.tsx marks blocks with data-sr and toggles data-sr-in as they enter
    and leave the screen. Blocks fade and rise in (about 0.9s, staggered) and fade out when they leave, so
    the effect replays when scrolling back. Content is only hidden after JavaScript has started, so
    nothing is lost without it. .hero-in: staggered entrance of the homepage hero on load (--d = delay).
@@ -63,7 +63,7 @@ body {
       border-color 0.3s ease,
       color 0.3s ease;
   }
-  html.sr-ready [data-sr].sr-in {
+  html.sr-ready [data-sr][data-sr-in] {
     opacity: 1;
     translate: 0 0;
     transition:

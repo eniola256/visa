@@ -5,7 +5,9 @@ import { useEffect } from "react";
 
 // Adds the scroll fade-in / fade-out to every page without editing each component.
 // It marks content blocks inside each page section (two levels below the section's container), the
-// footer columns, and anything with the .reveal-item class. The CSS is in app/globals.css (data-sr, sr-in).
+// footer columns, and anything with the .reveal-item class. The CSS is in app/globals.css (data-sr, data-sr-in).
+// The state is a data attribute, NOT a class: React rewrites className whenever a component re-renders
+// (for example when an accordion row opens), which wiped a class and made the whole row vanish.
 //
 // - Blocks already on screen when the page opens are left visible (no flash).
 // - Blocks off screen start hidden, fade in as they enter and fade out as they leave, so scrolling back
@@ -49,13 +51,13 @@ export default function ScrollReveal() {
     const vh = window.innerHeight;
     for (const el of targets) {
       const r = el.getBoundingClientRect();
-      if (r.bottom > 0 && r.top < vh) el.classList.add("sr-in");
+      if (r.bottom > 0 && r.top < vh) el.setAttribute("data-sr-in", "");
     }
     document.documentElement.classList.add("sr-ready");
 
     const io = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) e.target.classList.toggle("sr-in", e.isIntersecting);
+        for (const e of entries) e.target.toggleAttribute("data-sr-in", e.isIntersecting);
       },
       { rootMargin: "-4% 0px -8% 0px", threshold: 0 },
     );
@@ -66,7 +68,7 @@ export default function ScrollReveal() {
       document.documentElement.classList.remove("sr-ready");
       for (const el of targets) {
         el.removeAttribute("data-sr");
-        el.classList.remove("sr-in");
+        el.removeAttribute("data-sr-in");
         el.style.removeProperty("--sr-delay");
       }
     };

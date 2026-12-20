@@ -42,7 +42,7 @@ function Tick() {
 
 export default function ServicesAccordion() {
   // The first service starts open. Clicking the open one closes it; clicking another moves the highlight to it.
-  const [openSlug, setOpenSlug] = useState<string | null>(services[0].slug);
+  const [openSlug, setOpenSlug] = useState<string | null>(null) // all rows start closed;
 
   return (
     <ol className="mt-10 space-y-3 lg:mt-12">
@@ -138,7 +138,7 @@ export default function ServicesAccordion() {
                 aria-hidden
                 className={`pointer-events-none flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-300 max-sm:absolute max-sm:right-4 max-sm:top-4 ${
                   open
-                    ? "bg-gold text-navy"
+                    ? "bg-navy text-white"
                     : "bg-ink/5 text-ink group-hover:bg-navy group-hover:text-white"
                 }`}
               >

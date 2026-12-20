@@ -274,3 +274,10 @@ Added in branch `feat/seo-basics`. The live address is `site.url` in `lib/site.t
 - **Not done / to do by the client:** submit `https://ilyfeglobalconsults.com/sitemap.xml` in Google Search Console (Sitemaps); create and verify a Google Business Profile for the Ikeja office (the biggest lever for "visa consultant Lagos" searches); get links from real sources (social profiles, directories, partners); make sure `www.` redirects to the main address on the host; add real content over time (FAQ answers, opportunity pages, blog posts) because search ranking depends mostly on useful content and trust. Nobody can promise a ranking.
 - **Checked here:** `/robots.txt`, `/sitemap.xml`, canonical per page, per-page Open Graph titles, absolute share image URL, valid JSON-LD. Not checked: Google's Rich Results Test (run it on the live site) and `npm run build`.
 
+
+## 28. Accordion fixes
+Branch `fix/accordions`.
+- **Rows vanishing on click (bug):** the scroll reveal (section 26) marked "on screen" blocks with a CSS class. React rewrites `className` whenever a component re-renders (an accordion row opening does that), which wiped the class and the row faded out. The state is now the attribute `data-sr-in` (CSS: `[data-sr][data-sr-in]`), which React does not touch. Do not use classes for state set from outside React.
+- **Start closed:** the FAQ and the Services list (`components/FaqAccordion.tsx`, `components/ServicesAccordion.tsx`) now start with every row closed (`useState(null)`).
+- **Services open state:** the round arrow button turns navy with a white icon when its row is open.
+- **Checked:** with a real mouse click, rows stay at opacity 1 and toggle correctly in both lists. Not checked: `npm run build`.
