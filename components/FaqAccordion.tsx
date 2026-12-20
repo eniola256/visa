@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { faqs } from "@/lib/faq";
 
-// Same behaviour as the homepage Services list: first item open, clicking the open one closes it,
+// Same behaviour as the homepage Services list: all closed to start, clicking the open one closes it,
 // clicking another moves the highlight. The whole row is the click target.
 export default function FaqAccordion() {
-  const [openId, setOpenId] = useState<string | null>(faqs[0].id);
+  const [openId, setOpenId] = useState<string | null>(null) // all rows start closed;
 
   return (
     <ol className="space-y-3">
