@@ -9,6 +9,8 @@ export const site = {
   rc: "9589900",
   tagline: "Your Trusted Pathway to Global Opportunities",
   email: "ilyfetravels@outlook.com",
+  // Domain mailbox (Zoho), shown under the main address.
+  infoEmail: "info@ilyfeglobalconsults.com",
   whatsappDisplay: "0812 508 9923",
   whatsappUrl: "https://wa.me/2348125089923",
   addressLines: ["2nd Floor, 52-54 Isaac John Street", "Ikeja GRA, Lagos"],
@@ -19,6 +21,7 @@ export const site = {
   ],
   hours: "Mon to Fri 9:00AM to 6:00PM (WAT), Sat to Sun 12:00PM to 4:00PM (WAT)",
   tiktokUrl: "https://www.tiktok.com/@ilyfeglobalconsults.com?_r=1&_t=ZS-9CHTFWIaKdI",
+  facebookUrl: "https://www.facebook.com/share/1FpEJYZxw7/?mibextid=wwXIfr",
   // Update each January. A fixed value keeps the footer prerenderable (new Date() is not allowed there).
   copyrightYear: 2026,
 } as const;
