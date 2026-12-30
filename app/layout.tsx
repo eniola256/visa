@@ -71,7 +71,7 @@ const businessJsonLd = {
       closes: "16:00",
     },
   ],
-  sameAs: [site.tiktokUrl.split("?")[0]],
+  sameAs: [site.tiktokUrl.split("?")[0], site.facebookUrl.split("?")[0]],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

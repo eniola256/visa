@@ -140,7 +140,8 @@ export const privacyPolicy: readonly LegalSection[] = [
     "blocks": [
       "For privacy-related enquiries, requests or complaints, please contact:",
       "ILYFE GLOBAL CONSULTS LTD",
-      "Email: ilyfetravels@outlook.com"
+      "Email: ilyfetravels@outlook.com",
+      "Email: info@ilyfeglobalconsults.com"
     ]
   }
 ];
@@ -306,7 +307,8 @@ export const terms: readonly LegalSection[] = [
     "blocks": [
       "For questions relating to these Terms and Conditions:",
       "ILYFE GLOBAL CONSULTS LTD",
-      "Email: ilyfetravels@outlook.com"
+      "Email: ilyfetravels@outlook.com",
+      "Email: info@ilyfeglobalconsults.com"
     ]
   }
 ];
