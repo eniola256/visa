@@ -86,9 +86,9 @@ Accessibility warning: gold #C8962E on cream is roughly 2.5:1 contrast (my estim
 - [x] /about page, built from the owner's editorial inspiration (see section 14)
 - [x] Pages: /services (see section 16)
 - [ ] `/contact` booking and enquiry page (see section 13)
-  - [x] Step 1: page layout and booking form. Nothing is sent yet; the submit button is disabled. **Do not deploy as a working form.**
-  - [ ] Step 2: tabs and `?opportunity=` preselection, stop past dates and weekends
-  - [ ] Step 3: email delivery
+  - [x] Step 1: page layout and booking form
+  - [ ] Step 2: tabs and `?opportunity=` preselection, (past dates and out-of-hours times are already rejected; weekends are open 12:00 to 16:00)
+  - [x] Step 3: booking email through Resend (`app/contact/actions.ts`, rules in `lib/booking.ts`). Needs `RESEND_API_KEY` in `.env.local` and Vercel. Sends from `bookings@` to `info@`, reply-to is the visitor. Honeypot only, no rate limiting.
 - [x] Privacy Policy, Terms & Conditions, Refund Policy pages (see section 14; Refund text incomplete)
 - [ ] FAQ content (blank `#faq` anchor on the homepage)
 - [ ] Deploy to Vercel, accessibility and performance checks
